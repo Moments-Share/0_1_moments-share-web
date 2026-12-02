@@ -53,9 +53,11 @@ export const members: Member[] = [
     /* 出典：本人の運営する tarovel（tarovel.com）のプロフィール
        （名前の読み「タニモトショウタロウ」、旅の実績）と、
        2026年12月2日の定例（担当していること）。
-       TODO: role（肩書き）と why（関わる理由）は本人に確認してから入れる */
+       肩書きは 2026年12月2日に決定。
+       TODO: why（関わる理由）は本人に確認してから入れる */
     name: "谷本 章太朗",
     nameEn: "SHOTARO TANIMOTO",
+    role: "CTO／旅人",
     photo: "/photos/32_fellow_tanimoto.jpg",
     photoAlt: "谷本章太朗のポートレート",
     caption: "旅行情報サイト「tarovel」運営。",
