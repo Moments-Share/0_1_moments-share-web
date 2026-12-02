@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 /* ============================================================
    「挑戦と共創が循環する地域へ」の6段階。
@@ -316,6 +316,92 @@ function BizTag({ label, href }: { label: string; href: string }) {
   );
 }
 
+/* ------------------------------------------------------------
+   描き終わったあとに回り続ける光（彗星）と、それに合わせた動き。
+   時刻はすべて globals.css の cycle-flow と同じ前提で計算している。
+     ・光は 2.9秒から動き出し、1周7秒
+     ・共創の光は半周（3.5秒）先を走る
+   どちらの輪も、6つの点は「出発点・1/4周・1/2周」の位置にあり、
+   2つの輪が重なる部分（地域）は「3/4周」の位置にある。
+   広い画面（横並び）でも狭い画面（縦積み）でも、この関係は同じ。
+   周期や開始時刻を変えたら、ここと globals.css の両方を直すこと。
+   ------------------------------------------------------------ */
+const FLOW_START = 2.9;
+const FLOW_PERIOD = 7;
+/** 輪の上の位置（0〜1）に光が着く最初の時刻（秒） */
+function flowAt(frac: number, ring: 0 | 1) {
+  const lead = ring === 0 ? 0 : FLOW_PERIOD / 2;
+  const t = (((frac * FLOW_PERIOD - lead) % FLOW_PERIOD) + FLOW_PERIOD) % FLOW_PERIOD;
+  return FLOW_START + t;
+}
+/** k番目の段階を光が通る時刻 */
+const passAt = (k: number) => flowAt((k % 3) * 0.25, k < 3 ? 0 : 1);
+/** 光が2つの輪の重なり（地域）を通る時刻。輪ごとに1回ずつ */
+const crossAt = [flowAt(0.75, 0), flowAt(0.75, 1)];
+const RING_COLOR = ["var(--color-terracotta)", "var(--color-sage)"];
+
+/* 彗星の層。先頭に向かって短く・濃く・太くなる線を重ね、
+   先頭がそろうようにしてある（dashoffset の始点を長さ L で決める）。
+   いちばん下の太い層はぼかして、光のにじみにする */
+const COMET = [
+  { L: 9, w: 3.2, o: 0.28, glow: true },
+  { L: 22, w: 1.1, o: 0.12 },
+  { L: 13, w: 1.3, o: 0.28 },
+  { L: 7, w: 1.6, o: 0.55 },
+  { L: 2.6, w: 2.1, o: 1 },
+];
+
+function Comet({
+  ring,
+  rev = false,
+  glowId,
+  scale = 1,
+  shape,
+}: {
+  ring: 0 | 1;
+  rev?: boolean;
+  glowId: string;
+  /** 線の太さの倍率。狭い画面の図は縮尺が違うので変える */
+  scale?: number;
+  shape: (props: Record<string, unknown>) => ReactNode;
+}) {
+  return (
+    <g className={`cycle-flow ${ring === 0 ? "cycle-flow-a" : "cycle-flow-b"} ${rev ? "cycle-flow-rev" : ""}`}>
+      {COMET.map((c, i) => (
+        <g key={i} filter={c.glow ? `url(#${glowId})` : undefined}>
+          {shape({
+            className: "cycle-comet",
+            pathLength: 100,
+            fill: "none",
+            stroke: RING_COLOR[ring],
+            strokeOpacity: c.o,
+            strokeWidth: c.w * scale,
+            strokeLinecap: "round",
+            strokeDasharray: `${c.L} ${100 - c.L}`,
+            style: { "--L": c.L } as CSSProperties,
+          })}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** 「地域」から広がる波紋。光が重なりを通るたびに1回ずつ */
+function Ripples() {
+  return (
+    <>
+      {crossAt.map((t, i) => (
+        <span
+          key={i}
+          aria-hidden
+          className="cycle-ripple pointer-events-none absolute inset-0 rounded-full border-2"
+          style={{ borderColor: RING_COLOR[i], "--flash-delay": `${t}s` } as CSSProperties}
+        />
+      ))}
+    </>
+  );
+}
+
 /** 円の上の点。円が描かれていくのに合わせて、一度だけ現れる。
     挑戦の円は 0.25〜1.75秒、共創の円は 1.35〜2.85秒で描かれるので、
     その途中に等間隔で置く（円の向きを変えたら、ここも合わせ直すこと） */
@@ -330,6 +416,11 @@ function Dot({ index }: { index: number }) {
       style={{ "--cycle-delay": `${dotDelay[index] ?? 0}s` } as CSSProperties}
     >
       <span className={`absolute inset-0 rounded-full border-2 bg-white ${ring}`} />
+      {/* 光が通ると、色で満たされて外へにじむ */}
+      <span
+        className="cycle-flash absolute inset-0 rounded-full"
+        style={{ background: RING_COLOR[index < 3 ? 0 : 1], "--flash-delay": `${passAt(index)}s` } as CSSProperties}
+      />
     </span>
   );
 }
@@ -563,26 +654,15 @@ export function CycleDiagram({
             strokeLinecap="round"
           />
 
-          {/* 描き終わったあと、輪の上を回り続ける光。
+          {/* 描き終わったあと、輪の上を回り続ける光（彗星）。
               パスの向きがそのまま進む向き（上は時計回り・下は反時計回り） */}
-          <path
-            className="cycle-flow cycle-flow-a"
-            d={VTOP}
-            pathLength={100}
-            fill="none"
-            stroke="var(--color-terracotta)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <path
-            className="cycle-flow cycle-flow-b"
-            d={VBOT}
-            pathLength={100}
-            fill="none"
-            stroke="var(--color-sage)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
+          <defs>
+            <filter id="vcycle-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="0.9" />
+            </filter>
+          </defs>
+          <Comet ring={0} glowId="vcycle-glow" scale={0.85} shape={(pr) => <path d={VTOP} {...pr} />} />
+          <Comet ring={1} glowId="vcycle-glow" scale={0.85} shape={(pr) => <path d={VBOT} {...pr} />} />
         </svg>
 
         {/* 進む向き。歪ませたくないので円のSVGとは別に置く */}
@@ -620,7 +700,8 @@ export function CycleDiagram({
           className="absolute left-1/2 flex h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-background text-[16px] font-bold leading-none tracking-[0.06em] text-charcoal/85"
           style={{ top: `${vy((VCY1 + VCY2) / 2)}%` }}
         >
-          地域
+          <Ripples />
+          <span className="cycle-region">地域</span>
         </span>
 
         {/* 6つの点。円が描かれていくのに合わせて灯り、名前が一度だけ出る。
@@ -647,6 +728,11 @@ export function CycleDiagram({
             >
               <span
                 className={`block h-[20px] w-[20px] rounded-full border-2 bg-white transition-all duration-300 group-data-[on=true]:h-[28px] group-data-[on=true]:w-[28px] ${tone}`}
+              />
+              {/* 光が通ると、色で満たされて外へにじむ */}
+              <span
+                className="cycle-flash absolute inset-0 rounded-full"
+                style={{ background: RING_COLOR[k < 3 ? 0 : 1], "--flash-delay": `${passAt(k)}s` } as CSSProperties}
               />
               <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold leading-none tabular-nums text-charcoal/55 transition-colors duration-200 group-data-[on=true]:text-white">
                 {st.no}
@@ -738,32 +824,24 @@ export function CycleDiagram({
             strokeLinecap="round"
           />
 
-          {/* 描き終わったあと、輪の上を回り続ける光。
+          {/* 描き終わったあと、輪の上を回り続ける光（彗星）。
               <circle> は12時から時計回りに進むので、挑戦の円はそのまま、
-              共創の円（反時計回り）は逆向きに流す（cycle-flow-rev） */}
-          <circle
-            className="cycle-flow cycle-flow-a"
-            cx="97.1"
-            cy="50"
-            r="34"
-            pathLength={100}
-            transform="rotate(-90 97.1 50)"
-            fill="none"
-            stroke="var(--color-terracotta)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
+              共創の円（反時計回り）は逆向きに流す（rev） */}
+          <defs>
+            <filter id="cycle-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="1.1" />
+            </filter>
+          </defs>
+          <Comet
+            ring={0}
+            glowId="cycle-glow"
+            shape={(pr) => <circle cx="97.1" cy="50" r="34" transform="rotate(-90 97.1 50)" {...pr} />}
           />
-          <circle
-            className="cycle-flow cycle-flow-b cycle-flow-rev"
-            cx="52.9"
-            cy="50"
-            r="34"
-            pathLength={100}
-            transform="rotate(-90 52.9 50)"
-            fill="none"
-            stroke="var(--color-sage)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
+          <Comet
+            ring={1}
+            rev
+            glowId="cycle-glow"
+            shape={(pr) => <circle cx="52.9" cy="50" r="34" transform="rotate(-90 52.9 50)" {...pr} />}
           />
         </svg>
 
@@ -819,8 +897,9 @@ export function CycleDiagram({
           {/* 交点は、この図でいちばん言いたい場所（2つの輪が地域で交わる）。
               13pxだと図のなかで最小の文字になり、意味と大きさが逆だった。
               円は交点の広がりより小さいので、線が交わる形は円の外で見える */}
-          <span className="flex h-[66px] w-[66px] items-center justify-center rounded-full bg-white text-center text-[19px] font-bold leading-none tracking-[0.06em] text-charcoal/85">
-            地域
+          <span className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full bg-white text-center text-[19px] font-bold leading-none tracking-[0.06em] text-charcoal/85">
+            <Ripples />
+            <span className="cycle-region">地域</span>
           </span>
         </div>
 
@@ -902,7 +981,11 @@ export function CycleDiagram({
                   <span className="mt-2 block text-[12px] font-medium leading-none tabular-nums text-charcoal/65 xl:hidden">
                     {s.no}
                   </span>
-                  <h4 className="mt-2 text-[17px] font-semibold leading-[1.4] text-charcoal xl:mt-0 xl:whitespace-nowrap xl:text-[18px] xl:leading-[1.35]">
+                  <h4
+                    className="cycle-label mt-2 text-[17px] font-semibold leading-[1.4] text-charcoal xl:mt-0 xl:whitespace-nowrap xl:text-[18px] xl:leading-[1.35]"
+                    /* 光が点を通る瞬間に、名前が輪の色になる（広い画面だけ） */
+                    style={{ "--flash-delay": `${passAt(i)}s`, "--flash-color": RING_COLOR[i < 3 ? 0 : 1] } as CSSProperties}
+                  >
                     {s.title}
                   </h4>
                   {/* 説明は、狭い画面ではカードに余白があるので必ず出す。
