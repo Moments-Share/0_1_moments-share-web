@@ -61,27 +61,6 @@ const jsonLd = {
   },
 };
 
-/* 「営業代行はしているか」はよく聞かれ、AI検索でも問われやすい。
-   ページの「支えられる仕事」と「お受けしていないこと」に書いてある内容を
-   そのままQ&Aにして、FAQPage の構造化データにも載せる。
-   ページに無いことを書くと、表示と機械可読がずれるので足さないこと */
-const faqs = [
-  {
-    q: "営業代行はお願いできますか？",
-    a: "営業代行はお受けしていません。成果が相手次第になる仕事は、お引き受けしていません。お受けしているのは、事務代行・SNS代行・CS代行の3つです。",
-  },
-];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((f) => ({
-    "@type": "Question",
-    "name": f.q,
-    "acceptedAnswer": { "@type": "Answer", "text": f.a },
-  })),
-};
-
 const painPoints = [
   "求人を出しても応募が来ない",
   "社員が事務作業に追われている",
@@ -137,10 +116,6 @@ export default function ServiceBPO() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Nav heroTone="dark" />
       <main id="main-content">
