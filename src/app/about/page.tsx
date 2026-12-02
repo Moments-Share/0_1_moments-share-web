@@ -773,7 +773,7 @@ export default function AboutPage() {
                 想い
               </h2>
               <p className="mt-9 max-w-[28em] text-[15px] leading-[2.1] text-charcoal/70 md:text-[16px]">
-                なぜこの会社を始めたのか。代表の中根が、noteに綴っています。
+                なぜこの会社を始めたのか。創業の想いを、noteに綴っています。
               </p>
               <ExternalLink href="https://note.com/momentsshare/n/nfa3032dd2ed9" className="mt-8">
                 noteで読む
