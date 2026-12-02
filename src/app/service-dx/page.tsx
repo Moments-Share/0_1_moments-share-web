@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/Nav";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { DeckEmbed } from "@/components/ui/DeckEmbed";
-import { PRICE_FROM, hasPrice, priceFactors, priceSteps } from "@/lib/pricing";
+import { PRICE_FROM, PRICE_FROM_YEN, hasPrice, priceFactors, priceSteps } from "@/lib/pricing";
 import { SitePhoto, SitePhotoFill } from "@/components/ui/SitePhoto";
 import { dxCases } from "@/data/dx-cases";
 import { dxResults } from "@/data/dx-results";
@@ -122,8 +122,12 @@ const faqs = [
     a: "納品後30日間の無料保証を設けています。使いながら詰まった箇所を解消し、改善を続けられる状態にするまで伴走します。",
   },
   {
+    q: "費用はどのくらいかかりますか？",
+    a: "伴走支援は月額15万円からです。スポットでのご依頼は、内容を伺ってからお見積りします。対象となる業務の数、自動化の深さ、伴走の期間によって金額が決まります。",
+  },
+  {
     q: "相談に費用はかかりますか？",
-    a: "初回のご相談は無料です。その後の費用は、対象となる業務の範囲によって異なります。",
+    a: "初回のご相談は無料です。業務を一緒に整理し、対象が決まってからお見積りをお出しします。",
   },
   {
     q: "DXとAXは何が違うのですか？",
@@ -174,6 +178,17 @@ const jsonLd = {
   "name": "Core Shift（DX・AX支援）",
   "description":
     "人の時間を、価値創造へ。毎日の入力・転記・集計・定型対応など、人がやらなくていい仕事をAIと自動化で減らします。まず業務を整理し、本当に効果のあるところから改善する伴走型DX支援です。",
+  // 料金の下限。AI検索が「いくらか」に答える材料になる（lib/pricing.ts）
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "JPY",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "minPrice": PRICE_FROM_YEN,
+      "priceCurrency": "JPY",
+      "unitText": "月額（伴走支援）",
+    },
+  },
   "provider": {
     "@type": "LocalBusiness",
     "name": "Moments Share合同会社",
@@ -699,8 +714,9 @@ export default function ServiceDX() {
                   </p>
                 ) : null}
                 <p className="mt-7 max-w-[32em] text-[15px] md:text-[16px] leading-[2] text-charcoal/80">
-                  決まった料金表はありません。減らせる仕事は会社ごとに違うので、
-                  対象が決まってから金額をお出ししています。
+                  {hasPrice
+                    ? `伴走支援は${PRICE_FROM}からです。スポットでのご依頼は、内容を伺ってからお見積りします。減らせる仕事は会社ごとに違うので、対象が決まってから金額をお出ししています。`
+                    : "決まった料金表はありません。減らせる仕事は会社ごとに違うので、対象が決まってから金額をお出ししています。"}
                 </p>
 
                 {/* 比べる相手を示しておく。金額を出していないぶん、
