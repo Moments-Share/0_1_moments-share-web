@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Nav } from "@/components/ui/Nav";
 import { members } from "@/data/members";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 
 export const metadata: Metadata = {
   /* 正規URL。WordPressから移ってきているので、末尾スラッシュ違いや
@@ -226,6 +227,17 @@ export default function PeoplePage() {
                             ))}
                         </dl>
                       </details>
+                    )}
+
+                    {/* 本人のサイト・SNS。外部なので別タブで開く */}
+                    {f.links && f.links.length > 0 && (
+                      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                        {f.links.map((l) => (
+                          <ExternalLink key={l.url} href={l.url}>
+                            {l.label}
+                          </ExternalLink>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </article>

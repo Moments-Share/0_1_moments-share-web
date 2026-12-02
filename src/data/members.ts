@@ -30,6 +30,8 @@ export type Member = {
   strengths?: string;
   duty?: string;
   why?: string;
+  /** 本人のサイト・SNS。カードの下にリンクで出す */
+  links?: { label: string; url: string }[];
 };
 
 export const members: Member[] = [
@@ -48,13 +50,18 @@ export const members: Member[] = [
     why: "「挑戦できる場所を、つくる側に回ろう」。西尾から、挑戦と共創が循環する地域の仕組みをつくるため。",
   },
   {
-    /* TODO: 以下は本人に確認してから入れる。
-       - nameEn（ローマ字。読みを取り違えたくないので推測しない）
-       - role（肩書き）
-       - strengths / duty / why
-       いまは名前と写真だけを出している。 */
+    /* 出典：本人の運営する tarovel（tarovel.com）のプロフィール
+       （名前の読み「タニモトショウタロウ」、旅の実績）と、
+       2026年12月2日の定例（担当していること）。
+       TODO: role（肩書き）と why（関わる理由）は本人に確認してから入れる */
     name: "谷本 章太朗",
+    nameEn: "SHOTARO TANIMOTO",
     photo: "/photos/32_fellow_tanimoto.jpg",
     photoAlt: "谷本章太朗のポートレート",
+    caption: "旅行情報サイト「tarovel」運営。",
+    strengths:
+      "現地に足を運び、行き方を調べ尽くして伝える情報発信。日本の絶景100か所以上を旅し、ヨーロッパ8か国を横断して記録。",
+    duty: "AI検索（AIO）の診断スキルの改良と、サイトの構成の見直し。",
+    links: [{ label: "tarovel", url: "https://tarovel.com/about-tarovel/" }],
   },
 ];
