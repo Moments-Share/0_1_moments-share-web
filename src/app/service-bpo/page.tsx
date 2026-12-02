@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   /* 正規URL。WordPressから移ってきているので、末尾スラッシュ違いや
      パラメータ付きのURLを別ページとして数えられないよう明示する */
   alternates: { canonical: "https://moments-share.com/service-bpo/" },
-  title: "西尾市のBPO・業務委託（営業・事務・CS）｜Moments Share",
+  title: "西尾市のBPO・業務委託（事務・CS）｜Moments Share",
   description:
     "愛知県西尾市のBPO・業務委託サービス。採用して人を増やす前に、仕事を外に出すという選択肢があります。事務代行・SNS代行・CS代行を、必要な分だけ受託。まず仕事そのものを整理し、自動化できるものは減らしてから、外に出す範囲を決めます。",
   openGraph: {
     /* サイト名。layout で指定していても、ページ側で openGraph を
        書き直すと丸ごと差し替わって消えるので、各ページに書く */
     siteName: "Moments Share合同会社",
-    title: "西尾市のBPO・業務委託（営業・事務・CS）｜Moments Share",
+    title: "西尾市のBPO・業務委託（事務・CS）｜Moments Share",
     description:
       "人手不足に、社外の力を。必要な仕事を、必要な分だけ支えます。採用する・外注する・自動化する、その前に、まず仕事そのものを整理します。",
     locale: "ja_JP",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "西尾市のBPO・業務委託（営業・事務・CS）｜Moments Share",
+    title: "西尾市のBPO・業務委託（事務・CS）｜Moments Share",
     description: "人手不足に、社外の力を。必要な仕事を、必要な分だけ支えます。",
     images: ["/og-image.jpg"],
   },
@@ -59,6 +59,26 @@ const jsonLd = {
       { "@type": "ListItem", "position": 2, "name": "BPO", "item": "https://moments-share.com/service-bpo" },
     ],
   },
+};
+
+/* 「営業代行はしているか」はよく聞かれ、AI検索でも問われやすい。
+   ヒーローの1行と「お受けしていないこと」に書いた内容を、そのままQ&Aにして
+   FAQPage の構造化データにも載せる（表示と機械可読を一致させる） */
+const faqs = [
+  {
+    q: "営業代行（テレアポ・訪問営業）はお願いできますか？",
+    a: "営業代行（テレアポ・訪問営業）は行っていません。成果が相手次第になる仕事は、お引き受けしていません。お受けしているのは、事務代行・SNS代行・CS代行の3つです。",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
 };
 
 const painPoints = [
@@ -117,6 +137,10 @@ export default function ServiceBPO() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Nav heroTone="dark" />
       <main id="main-content">
         {/* ===== HERO — 写真背景ヒーロー（TOPと同じトーン） ===== */}
@@ -142,6 +166,10 @@ export default function ServiceBPO() {
             </h1>
             <p className="mt-8 max-w-xl text-[15px] md:text-[16px] leading-[2] text-white/80">
               採用して人を増やす前に、仕事を外に出すという選択肢があります。事務。SNS。カスタマーサクセス。必要な仕事を、必要な分だけ支えます。
+            </p>
+            {/* タイトル・トップページから「営業」を外したので、ここで先に言い切る */}
+            <p className="mt-4 max-w-xl text-[13px] md:text-[14px] leading-[1.9] text-white/65">
+              ※営業代行（テレアポ・訪問営業）は行っていません。
             </p>
             <Link
               href="/contact"

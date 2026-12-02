@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { CONTACT_EMAIL, CONTACT_ENDPOINT, TEL_PURPOSE } from "@/lib/contact";
 import { trackContactSubmit } from "@/lib/analytics";
@@ -261,6 +262,21 @@ export function ContactForm() {
           </p>
         </div>
       )}
+
+      {/* 個人情報の扱い。送信ボタンのすぐ上に置き、送る前に目に入るようにする。
+          リンクは新しいタブで開く。入力途中の内容を消さないため */}
+      <p className="max-w-[40em] text-[13px] leading-[1.9] text-charcoal/65">
+        ご入力いただいた個人情報は、お問い合わせへの回答とご相談内容に関するご連絡にのみ利用し、ご本人の同意なく第三者に提供しません。詳しくは
+        <Link
+          href="/privacy"
+          target="_blank"
+          rel="noopener"
+          className="mx-0.5 border-b border-navy-ink/40 font-bold text-navy-ink hover:border-deep-green hover:text-deep-green"
+        >
+          プライバシーポリシー
+        </Link>
+        をご覧ください。
+      </p>
 
       <div className="flex flex-col items-start gap-6 pt-2 sm:flex-row sm:items-center">
         <button

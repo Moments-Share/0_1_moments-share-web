@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const guides = [
   { label: "DX・AX支援", note: "業務効率化・AI導入", href: "/service-dx" },
-  { label: "BPO", note: "営業・事務・CSの業務委託", href: "/service-bpo" },
+  { label: "BPO", note: "事務・CS・SNSの業務委託", href: "/service-bpo" },
   { label: "地域プロデュース", note: "地域の課題と挑戦をつなぐ", href: "/service-produce" },
   { label: "お知らせ", note: "最近の取り組み", href: "/news" },
 ];
