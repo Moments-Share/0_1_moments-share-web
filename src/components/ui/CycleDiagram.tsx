@@ -19,8 +19,9 @@ import { useEffect, useRef, type CSSProperties } from "react";
    輪ひとつだと、この「交わり」が描けない。
 
    図が画面に入ると、挑戦 → 共創 の順に円が描かれ、通った段階の点が灯る。
-   「循環します」と書く代わりに、描かれていくところを見せる。
-   一周したら止まり、止まった状態がそのまま読める状態になる。
+   描き終わったあとは、それぞれの輪の上を小さな光が回り続ける。
+   「循環します」と書く代わりに、回っているところを見せる。
+   光は細く短くして、文字を読む邪魔をしないようにしている。
 
    広い画面は円を横に、狭い画面は縦に積む。形も向き（時計回り・反時計回り）も
    同じものなので、同じ図が置き方を変えているだけに見える。
@@ -466,12 +467,13 @@ export function CycleDiagram({
     };
   }, []);
 
-  /* 図が画面に入ったときに一度だけ回す。
-     回り続けるものは「ウィジェット」に見え、読ませたい文章とずっと競合する。
-     一周したら止まり、止まった状態がそのまま読める状態になる。
+  /* 図が画面に入ったら、円を描く（一度だけ）。
+     描き終わったあとは、輪の上を光が回り続けて「循環」を見せる。
 
      Reveal は TOP にしか掛かっていないので、図が自分で見張る。
-     一度動かしたら観察をやめる（戻ってくるたびに回り直さない）。 */
+     data-run … 一度付けたら外さない（戻ってくるたびに描き直さない）
+     data-vis … 画面に見えているあいだだけ付ける。外れたら光を止める
+                （見えないところで動かし続けない） */
   useEffect(() => {
     const figs = [figRef.current, stripRef.current?.closest("[data-cycle]")].filter(
       Boolean,
@@ -480,9 +482,9 @@ export function CycleDiagram({
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          (e.target as HTMLElement).dataset.run = "1";
-          io.unobserve(e.target);
+          const el = e.target as HTMLElement;
+          el.dataset.vis = e.isIntersecting ? "1" : "0";
+          if (e.isIntersecting) el.dataset.run = "1";
         }
       },
       { threshold: 0.25 },
@@ -558,6 +560,27 @@ export function CycleDiagram({
             stroke="var(--color-sage)"
             strokeOpacity="0.8"
             strokeWidth="0.7"
+            strokeLinecap="round"
+          />
+
+          {/* 描き終わったあと、輪の上を回り続ける光。
+              パスの向きがそのまま進む向き（上は時計回り・下は反時計回り） */}
+          <path
+            className="cycle-flow cycle-flow-a"
+            d={VTOP}
+            pathLength={100}
+            fill="none"
+            stroke="var(--color-terracotta)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <path
+            className="cycle-flow cycle-flow-b"
+            d={VBOT}
+            pathLength={100}
+            fill="none"
+            stroke="var(--color-sage)"
+            strokeWidth="1.6"
             strokeLinecap="round"
           />
         </svg>
@@ -712,6 +735,34 @@ export function CycleDiagram({
             stroke="var(--color-sage)"
             strokeOpacity="0.8"
             strokeWidth="0.7"
+            strokeLinecap="round"
+          />
+
+          {/* 描き終わったあと、輪の上を回り続ける光。
+              <circle> は12時から時計回りに進むので、挑戦の円はそのまま、
+              共創の円（反時計回り）は逆向きに流す（cycle-flow-rev） */}
+          <circle
+            className="cycle-flow cycle-flow-a"
+            cx="97.1"
+            cy="50"
+            r="34"
+            pathLength={100}
+            transform="rotate(-90 97.1 50)"
+            fill="none"
+            stroke="var(--color-terracotta)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <circle
+            className="cycle-flow cycle-flow-b cycle-flow-rev"
+            cx="52.9"
+            cy="50"
+            r="34"
+            pathLength={100}
+            transform="rotate(-90 52.9 50)"
+            fill="none"
+            stroke="var(--color-sage)"
+            strokeWidth="1.6"
             strokeLinecap="round"
           />
         </svg>

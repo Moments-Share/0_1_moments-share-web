@@ -275,10 +275,49 @@ html[data-js] .cycle-dot { opacity: 0; }
    全部消えたままだと、図に手がかりが番号しか残らない */
 [data-on="true"] .cycle-name { opacity: 1; animation: none; }
 
+/* 描き終わったあと、輪の上を回り続ける光。
+   円が描き終わる（2.85秒）のを待ってから出す。
+
+   1周7秒。共創の光は半周ずらしてあり、挑戦の光が「つながる」（03）に
+   着くころ、共創の光が「人と企業が変わる」（04）を出発する。
+   2つの輪のあいだでバトンを渡しているように見せるため。
+
+   光は輪と同じ色で、短く（輪の8%）・少し太くしただけ。
+   回り続けるものは読む邪魔になりやすいので、目立たせすぎない。
+   画面から外れたら止める（[data-vis="0"]）。 */
+@keyframes cycle-flow-fwd {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -100; }
+}
+@keyframes cycle-flow-rev {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 100; }
+}
+@keyframes cycle-flow-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.cycle-flow { stroke-dasharray: 8 92; opacity: 0; }
+[data-run="1"] .cycle-flow {
+  animation:
+    cycle-flow-fwd 7s linear 2.9s infinite,
+    cycle-flow-in 0.8s ease-out 2.9s both;
+}
+[data-run="1"] .cycle-flow-rev {
+  animation-name: cycle-flow-rev, cycle-flow-in;
+}
+/* 半周ずらす。負の遅れで「すでに半周進んだところ」から始める */
+[data-run="1"] .cycle-flow-b {
+  animation-delay: -0.6s, 2.9s;
+}
+[data-vis="0"] .cycle-flow { animation-play-state: paused; }
+
 /* 動きを減らす設定のときは止める。
    止めた状態が、そのまま読める状態になるようにしてある
    （円は描き終わった形、点は灯ったあとの形で出る） */
 @media (prefers-reduced-motion: reduce) {
+  /* 回り続ける光は出さない。向きは矢印が示している */
+  .cycle-flow { display: none; }
   /* 円は描かずに最初から出しておく */
   .cycle-ring { stroke-dashoffset: 0; animation: none; }
   .cycle-dot { opacity: 1; animation: none; }
