@@ -67,7 +67,7 @@
 - AI活用研究会 — 地域の企業・個人がAIを学び合うコミュニティ。
 
 準備中:
-- コワーキングスペース — 西尾市内に開設を準備中。時期・場所は未定。
+- コワーキングスペース — 2027年4月開設予定。場所は愛知県西尾市本町5-2 3階（現在の拠点と同じ場所）。
 
 ## 大学生インターン募集（有償・長期）
 
@@ -104,6 +104,7 @@
 - 私たちについて: https://moments-share.com/about/
 - お知らせ: https://moments-share.com/news/
 - お問い合わせ: https://moments-share.com/contact/
+- プライバシーポリシー: https://moments-share.com/privacy/
 
 ## 留意事項
 
