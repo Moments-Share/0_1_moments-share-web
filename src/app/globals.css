@@ -282,8 +282,12 @@ html[data-js] .cycle-dot { opacity: 0; }
    着くころ、共創の光が「人と企業が変わる」（04）を出発する。
    2つの輪のあいだでバトンを渡しているように見せるため。
 
-   光は輪と同じ色で、短く（輪の8%）・少し太くしただけ。
-   回り続けるものは読む邪魔になりやすいので、目立たせすぎない。
+   光は彗星の形。長さの違う線を重ね、先頭ほど濃く・太く、尾は薄く消える。
+   いちばん下の層はぼかして、にじみにしている（CycleDiagram の COMET）。
+   層ごとに長さ L が違うので、先頭がそろうよう、動き出しを L に比例して
+   ずらしている（--L × 0.07秒。7秒で100進むので、L 進むのに 0.07L 秒）。
+   keyframes の中で var() を使うと、ブラウザによって動かなくなるので使わない。
+   回り続けるものは読む邪魔になりやすいので、色は輪と同じにしてある。
    画面から外れたら止める（[data-vis="0"]）。 */
 @keyframes cycle-flow-fwd {
   from { stroke-dashoffset: 0; }
@@ -297,27 +301,94 @@ html[data-js] .cycle-dot { opacity: 0; }
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-.cycle-flow { stroke-dasharray: 8 92; opacity: 0; }
-[data-run="1"] .cycle-flow {
-  animation:
-    cycle-flow-fwd 7s linear 2.9s infinite,
-    cycle-flow-in 0.8s ease-out 2.9s both;
+/* 現れ方（opacity）は層をまとめた <g> に、動き（dashoffset）は各層に掛ける */
+.cycle-flow { opacity: 0; }
+[data-run="1"] .cycle-flow { animation: cycle-flow-in 0.8s ease-out 2.9s both; }
+/* 遅れは「本来の開始時刻 − 1周（7秒）」にして、負の値で始める。
+   止まった状態で待つ時間をつくらないため（見えるのは 2.9秒から）。
+     挑戦の光：開始 2.9秒 → 2.9 − 7 = −4.1秒
+     共創の光：半周先を走るので −0.6秒 → −0.6 − 7 = −7.6秒
+   逆向き（rev）は先頭が線の始点側にあるので、L でずらさなくてよい */
+[data-run="1"] .cycle-flow .cycle-comet {
+  animation: cycle-flow-fwd 7s linear infinite;
+  animation-delay: calc(var(--L) * 0.07s - 4.1s);
 }
-[data-run="1"] .cycle-flow-rev {
-  animation-name: cycle-flow-rev, cycle-flow-in;
+[data-run="1"] .cycle-flow-b .cycle-comet {
+  animation-delay: calc(var(--L) * 0.07s - 7.6s);
 }
-/* 半周ずらす。負の遅れで「すでに半周進んだところ」から始める */
-[data-run="1"] .cycle-flow-b {
-  animation-delay: -0.6s, 2.9s;
+[data-run="1"] .cycle-flow-rev .cycle-comet {
+  animation-name: cycle-flow-rev;
+  animation-delay: -4.1s;
 }
-[data-vis="0"] .cycle-flow { animation-play-state: paused; }
+[data-run="1"] .cycle-flow-b.cycle-flow-rev .cycle-comet {
+  animation-delay: -7.6s;
+}
+
+/* 光が点を通る瞬間に、点が色で満たされ、外へにじんで消える。
+   通る時刻は CycleDiagram の passAt で計算し、--flash-delay で渡している。
+   周期は光と同じ7秒。 */
+@keyframes cycle-flash {
+  0%   { opacity: 0; scale: 0.7; }
+  3%   { opacity: 1; scale: 1.15; }
+  9%   { opacity: 0.9; scale: 1.25; }
+  24%  { opacity: 0; scale: 2.1; }
+  100% { opacity: 0; scale: 2.1; }
+}
+.cycle-flash { opacity: 0; }
+[data-run="1"] .cycle-flash {
+  animation: cycle-flash 7s cubic-bezier(0.22, 1, 0.36, 1) var(--flash-delay, 0s) infinite;
+}
+
+/* 同じ瞬間に、段階の名前が一瞬だけ輪の色になる（広い画面だけ。
+   狭い画面は名前がカードの側にあり、図と離れているので動かさない） */
+@keyframes cycle-label {
+  0%, 6%    { color: var(--flash-color); }
+  22%, 100% { color: var(--color-charcoal); }
+}
+@media (min-width: 1280px) {
+  [data-run="1"] .cycle-label {
+    animation: cycle-label 7s ease-out var(--flash-delay, 0s) infinite;
+  }
+}
+
+/* 光が2つの輪の重なり（地域）を通るたびに、「地域」から波紋が1回広がり、
+   文字がわずかに脈打つ。2つの光が交互に通るので、3.5秒ごとに1回 */
+@keyframes cycle-ripple {
+  0%   { opacity: 0.7; scale: 1; }
+  30%  { opacity: 0; scale: 1.9; }
+  100% { opacity: 0; scale: 1.9; }
+}
+.cycle-ripple { opacity: 0; }
+[data-run="1"] .cycle-ripple {
+  animation: cycle-ripple 7s cubic-bezier(0.22, 1, 0.36, 1) var(--flash-delay, 0s) infinite;
+}
+@keyframes cycle-region {
+  0%       { scale: 1; }
+  6%       { scale: 1.08; }
+  20%, 100% { scale: 1; }
+}
+.cycle-region { display: inline-block; }
+[data-run="1"] .cycle-region {
+  /* 波紋と同じ時刻（挑戦の光が重なりを通る 8.15秒）に合わせ、
+     周期を半分（3.5秒）にして、共創の光のときにも脈打つ */
+  animation: cycle-region 3.5s ease-out 4.65s infinite;
+}
+
+/* 画面から外れたら、回り続ける動きをすべて止める */
+[data-vis="0"] .cycle-flow,
+[data-vis="0"] .cycle-comet,
+[data-vis="0"] .cycle-flash,
+[data-vis="0"] .cycle-label,
+[data-vis="0"] .cycle-ripple,
+[data-vis="0"] .cycle-region { animation-play-state: paused; }
 
 /* 動きを減らす設定のときは止める。
    止めた状態が、そのまま読める状態になるようにしてある
    （円は描き終わった形、点は灯ったあとの形で出る） */
 @media (prefers-reduced-motion: reduce) {
-  /* 回り続ける光は出さない。向きは矢印が示している */
-  .cycle-flow { display: none; }
+  /* 回り続ける光と、それに合わせた動きは出さない。向きは矢印が示している */
+  .cycle-flow, .cycle-flash, .cycle-ripple { display: none; }
+  .cycle-label, .cycle-region { animation: none !important; }
   /* 円は描かずに最初から出しておく */
   .cycle-ring { stroke-dashoffset: 0; animation: none; }
   .cycle-dot { opacity: 1; animation: none; }
