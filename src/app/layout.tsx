@@ -1,3 +1,4 @@
+import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
@@ -77,9 +78,18 @@ const organizationJsonLd = {
         "streetAddress": "本町5-2 3階",
         "addressLocality": "西尾市",
         "addressRegion": "愛知県",
+        "postalCode": "445-0865",
         "addressCountry": "JP",
       },
+      // Googleビジネスプロフィールとサイトを結びつける（lib/company.ts）
+      "hasMap": company.mapUrl,
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": company.geo.latitude,
+        "longitude": company.geo.longitude,
+      },
       "sameAs": [
+        company.mapUrl,
         "https://x.com/momentsshare_",
         "https://instagram.com/momentsshare",
         "https://note.com/momentsshare",

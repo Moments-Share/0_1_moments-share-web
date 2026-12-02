@@ -53,6 +53,7 @@ const PLACE = {
     "streetAddress": "本町5-2 3階",
     "addressLocality": "西尾市",
     "addressRegion": "愛知県",
+    "postalCode": "445-0865",
     "addressCountry": "JP",
   },
 };
