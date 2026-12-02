@@ -26,6 +26,16 @@ export const company = {
    *   student-internship の各ページ
    */
   base: "愛知県西尾市本町5-2 3階",
+  /** 拠点の郵便番号。構造化データの住所に入れている */
+  postalCode: "445-0865",
+  /**
+   * Googleビジネスプロフィール（Googleマップ）。
+   * 短縮リンク（share.google）や経路案内のURLは変わることがあるので、
+   * プロフィール固有のID（cid）で開く形にしている。
+   * 緯度・経度もプロフィールの位置から取った値。
+   */
+  mapUrl: "https://maps.google.com/?cid=8294603765751296729",
+  geo: { latitude: 34.8674392, longitude: 137.052902 },
   founded: "2025年11月",
   business: "DX・AX支援／BPO／地域プロデュース",
   email: "branding@momentsshare.com",
