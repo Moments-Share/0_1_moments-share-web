@@ -262,6 +262,13 @@ export function ContactForm() {
         </div>
       )}
 
+      {/* 個人情報の扱い。送信ボタンのすぐ上に置き、送る前に目に入るようにする。
+          「詳しくはプライバシーポリシーをご覧ください。」は、ポリシーのページが
+          できてからリンク付きで足す（いま書くと、行き先のない案内になる） */}
+      <p className="max-w-[40em] text-[13px] leading-[1.9] text-charcoal/65">
+        ご入力いただいた個人情報は、お問い合わせへの回答とご相談内容に関するご連絡にのみ利用し、ご本人の同意なく第三者に提供しません。
+      </p>
+
       <div className="flex flex-col items-start gap-6 pt-2 sm:flex-row sm:items-center">
         <button
           type="submit"
