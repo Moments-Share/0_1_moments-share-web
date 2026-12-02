@@ -108,6 +108,52 @@ const sections: Section[] = [
     ),
   },
   {
+    /* 個人情報保護法で、外国にある第三者に個人情報を渡すときに本人へ伝える3点
+       （国名・その国の制度・相手が取っている措置）を書いている。
+       Formspree の措置は、同社の公開ページ（formspree.io/security/）の記載による。
+       委託先を変えたら、この節も書き直すこと */
+    title: "外国にある事業者への委託",
+    body: (
+      <>
+        <p>
+          お問い合わせフォームの受信に使っている Formspree は、米国の事業者です。
+          フォームに入力された内容は、同社のサーバー（米国）を経由して当社に届きます。
+        </p>
+        <dl className="mt-4 space-y-4">
+          <div>
+            <dt className="font-bold text-charcoal">移転先の国</dt>
+            <dd className="mt-1">アメリカ合衆国</dd>
+          </div>
+          <div>
+            <dt className="font-bold text-charcoal">米国の個人情報保護の制度</dt>
+            <dd className="mt-1">
+              米国には、日本の個人情報保護法のように、事業者全般に適用される連邦法はありません。
+              金融・医療などの分野ごとの法律や、州ごとの法律（カリフォルニア州消費者プライバシー法など）で保護されています。
+              詳しくは、個人情報保護委員会が公表している
+              <a
+                href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-0.5 border-b border-navy-ink/40 font-bold text-navy-ink hover:border-deep-green hover:text-deep-green"
+              >
+                外国制度（アメリカ合衆国）
+              </a>
+              をご覧ください。
+            </dd>
+          </div>
+          <div>
+            <dt className="font-bold text-charcoal">Formspree が講じている措置</dt>
+            <dd className="mt-1">
+              同社の公表によると、通信は TLS 1.2 以上で暗号化され、保存されるデータは AES-256 で暗号化されています。
+              データは米国の Amazon Web Services 上で管理され、利用者のデータにアクセスできる担当者は限定されています。
+              また、EU の一般データ保護規則（GDPR）に対応し、外部の監査機関による SOC 2 Type II の監査を受けています。
+            </dd>
+          </div>
+        </dl>
+      </>
+    ),
+  },
+  {
     title: "アクセス解析（Google アナリティクス）",
     body: (
       <>

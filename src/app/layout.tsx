@@ -69,6 +69,8 @@ const organizationJsonLd = {
       },
       "description": "愛知県西尾市の中小企業向けに、業務効率化・AI導入・DX/AX支援を伴走型で提供。請求書処理・データ転記・日報集計などの定型業務を自動化します。BPO・地域プロデュース事業も展開。",
       "foundingDate": "2025-11",
+      // 誰がやっている会社か。下の Person と @id でつなぐ
+      "founder": { "@id": "https://moments-share.com/#founder" },
       "email": "branding@momentsshare.com",
       "address": {
         "@type": "PostalAddress",
@@ -95,6 +97,36 @@ const organizationJsonLd = {
         "業務自動化（RPA・GAS）",
         "BPO（業務代行）",
         "地域プロデュース",
+      ],
+    },
+    {
+      /* 代表者。「誰がやっている会社か」が分かると、検索・AI検索の信頼性の
+         評価材料になる。中身は /service-dx の「誰が伴走するか」と
+         data/members.ts に書いてある事実だけ。ページに無いことは足さない。
+         sameAs（本人のSNSなど）は、本人のアカウントが確認できたら足す */
+      "@type": "Person",
+      "@id": "https://moments-share.com/#founder",
+      "name": "中根 隆",
+      "alternateName": "Ryu Nakane",
+      "jobTitle": "代表社員",
+      "worksFor": { "@id": "https://moments-share.com/#organization" },
+      "url": "https://moments-share.com/people/",
+      "image": "https://moments-share.com/photos/33_founder_portrait.jpg",
+      "birthPlace": {
+        "@type": "Place",
+        "name": "愛知県西尾市",
+      },
+      "description":
+        "1997年、愛知県西尾市生まれ。大学生インターンとしてシンガポールのベンチャー企業に参加し、4年間在籍（日本からのリモート勤務を経てシンガポールへ）。SNS運用担当、CS組織立ち上げのリーダー、地方創生の新規事業のPM、営業マネージャー、シンガポールの広告事業部のスーパーバイザーを歴任。広告メディア事業で大手・中小・学校・自治体など100社以上を担当し、社員約3名から10名以上へ組織が拡大するなかで、社内教育と仕組みづくりを担当。2024年に独立し、2025年11月にMoments Share合同会社を設立。DX・AX支援、BPO、地域プロデュースの3事業を推進している。",
+      "knowsAbout": [
+        "業務整理",
+        "DX設計",
+        "AI・RPA・ノーコードによる業務自動化",
+        "地域コミュニティづくり",
+        "SNS運用",
+        "カスタマーサクセス組織の立ち上げ",
+        "地方創生の新規事業開発",
+        "営業組織のマネジメント",
       ],
     },
     {

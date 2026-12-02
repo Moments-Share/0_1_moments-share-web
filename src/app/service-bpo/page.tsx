@@ -3,6 +3,7 @@ import { StepRail } from "@/components/ui/ServiceVisuals";
 import Link from "next/link";
 import { Nav } from "@/components/ui/Nav";
 import { SitePhoto, SitePhotoFill } from "@/components/ui/SitePhoto";
+import { FaqSection, type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
   /* 正規URL。WordPressから移ってきているので、末尾スラッシュ違いや
@@ -100,6 +101,36 @@ const process = [
   { step: "03", title: "業務設計", body: "任せられる形に、業務を組み立て直します。" },
   { step: "04", title: "チーム編成", body: "得意を持ち寄る最適なチームをつくります。" },
   { step: "05", title: "開始・改善", body: "実際に動かしながら、継続的に改善します。" },
+];
+
+/* よくあるご質問。答えはこのページに書いてある事実だけで作っている。
+   料金・契約期間は商談で話す方針（ページから外した）なので、ここにも書かない。
+   内容を足すときは、先にページ本文に書いてから、ここへ足すこと。 */
+const faqs: Faq[] = [
+  {
+    q: "どんな仕事をお願いできますか？",
+    a: "事務代行（データ入力・請求処理・日程調整・書類整理など）、SNS代行（投稿企画・作成・運用など）、CS代行（顧客対応・フォロー・継続支援など）の3つをお受けしています。",
+  },
+  {
+    q: "1人採用するほどの仕事量ではないのですが、頼めますか？",
+    a: "はい。必要な仕事を、必要な分だけお引き受けします。一時的に人手が必要な場合もご相談ください。",
+  },
+  {
+    q: "何を外注できるか分からない段階でも相談できますか？",
+    a: "できます。採用するべきか、外注するべきか迷っている段階からご相談ください。まず仕事そのものを整理し、何が本当に必要な仕事かを一緒に洗い出します。",
+  },
+  {
+    q: "どのように進めますか？",
+    a: "相談、業務整理、業務設計、チーム編成、開始・改善の5段階で進めます。いまの課題をお聞きし、任せられる形に業務を組み立て直してから、チームをつくって開始します。開始後も、動かしながら改善を続けます。",
+  },
+  {
+    q: "実際に業務を担当するのは誰ですか？",
+    a: "Moments Shareが、社外のパートナーとチームを組んで担当します。各領域の経験を持つ専門人材、本業の知見を活かす副業人材、子育て中の人、地元で働きたい人など、それぞれの得意を組み合わせます。",
+  },
+  {
+    q: "外注したあと、自動化もしてもらえますか？",
+    a: "はい。まず丸ごとお引き受けし、そのうえで自動化できる作業から減らしていきます。自動化はDX・AX支援の領域で、人が必要な仕事だけをBPOで支えます。",
+  },
 ];
 
 export default function ServiceBPO() {
@@ -278,6 +309,9 @@ export default function ServiceBPO() {
             </div>
           </div>
         </section>
+
+        {/* ===== FAQ — 検索・AI検索から来た人の疑問をその場で解消する ===== */}
+        <FaqSection faqs={faqs} className="bg-ivory" />
 
         {/* ===== CONTACT — Deep Green のバンドで締める。ボタンはテラコッタ ===== */}
         <section id="contact" className="scroll-mt-20 py-20 md:py-28 px-6 md:px-10 bg-green-deep text-white">

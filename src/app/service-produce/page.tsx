@@ -8,6 +8,7 @@ import type { SiteImageKey } from "@/lib/site-images";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Carousel, CarouselItem } from "@/components/ui/Carousel";
 import { CycleDiagram } from "@/components/ui/CycleDiagram";
+import { FaqSection, type Faq } from "@/components/ui/FaqSection";
 import { careerLab, kinnikuMatsuri, zukan } from "@/lib/community";
 
 // 実在するプロジェクトのみ掲載する。架空の名称・事例は作成しない。
@@ -156,6 +157,35 @@ const jsonLd = {
     ],
   },
 };
+
+/* よくあるご質問。答えはこのページ（とリンク先のページ）に書いてある事実だけで作っている。
+   プロジェクトやコワーキングの内容が変わったら、ここも合わせて直すこと。 */
+const faqs: Faq[] = [
+  {
+    q: "地域プロデュースでは、何をしていますか？",
+    a: "地域の課題と、人や企業の「やってみたい」をつなぎ、新しいプロジェクトや事業が生まれるきっかけと場をつくっています。現在は、西尾働き方図鑑（キャリア教育）、西尾筋肉祭り（イベント）、西尾キャリアLab（大学生のコミュニティ）、AI活用研究会（コミュニティ）に取り組んでいます。",
+  },
+  {
+    q: "アイデアがまだ固まっていなくても相談できますか？",
+    a: "できます。「こんなことをやってみたい」から話しましょう。まだアイデアがふわっとしていても大丈夫です。一緒に立ち上げたい方、関わってみたい方からのご連絡もお待ちしています。",
+  },
+  {
+    q: "どのように進めますか？",
+    a: "人をつなぐ、場をつくる、カタチにする、次につなぐ、の4段階です。課題を持つ人と「やってみたい」を持つ人を引き合わせ、挑戦が動き出す場をつくり、アイデアで終わらせずにプロジェクトや事業として動かし、次の誰かの挑戦へとつなげます。",
+  },
+  {
+    q: "どの地域で活動していますか？",
+    a: "愛知県西尾市を中心に活動しています。2040年までに、西尾に240の事業を生むことを中期目標に掲げています。",
+  },
+  {
+    q: "大学生も関われますか？",
+    a: "関われます。西尾働き方図鑑と西尾筋肉祭りで、大学生のプロジェクトマネージャーをそれぞれ1名募集しています。大学生向けのコミュニティ「西尾キャリアLab」もあります。",
+  },
+  {
+    q: "コワーキングスペースはいつ開設しますか？",
+    a: "2027年4月の開設を予定しています。場所は愛知県西尾市本町5-2 3階です。料金・利用時間などの詳細は、決まり次第お知らせします。",
+  },
+];
 
 export default function ServiceProduce() {
   return (
@@ -523,6 +553,9 @@ export default function ServiceProduce() {
             </div>
           </div>
         </section>
+
+        {/* ===== FAQ — 検索・AI検索から来た人の疑問をその場で解消する ===== */}
+        <FaqSection faqs={faqs} className="bg-white" />
 
         {/* ===== CTA — Deep Green のバンド＋テラコッタボタンで締める ===== */}
         <section id="contact" className="scroll-mt-20 py-20 md:py-28 px-6 md:px-10 bg-green-deep text-white">
