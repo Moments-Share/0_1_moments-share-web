@@ -7,6 +7,7 @@ import { Carousel, CarouselItem } from "@/components/ui/Carousel";
 import { SitePhoto } from "@/components/ui/SitePhoto";
 import type { SiteImageKey } from "@/lib/site-images";
 import { Reveal } from "@/components/ui/Reveal";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { RevealChars } from "@/components/ui/RevealChars";
 import { charStarts } from "@/lib/reveal-timing";
 
@@ -759,8 +760,9 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ===== 05 想い — 原点の語り。整理できしだい note に載せ、
-             ここからリンクする。いま本文は持たないので枠だけ置く ===== */}
+        {/* ===== 05 想い — 原点の語り。本文は note に置き、ここからリンクする。
+             サイトに全文を転載しない（同じ文章が2か所にあると、
+             検索でどちらが元か分からなくなる）。記事を差し替えたら URL を直す ===== */}
         <section className="bg-ivory py-24 md:py-36">
           <div className="mx-auto max-w-[1400px] px-6 md:px-10">
             <Reveal>
@@ -770,13 +772,12 @@ export default function AboutPage() {
               >
                 想い
               </h2>
-              <p className="mt-9 flex items-center gap-4 text-[11px] font-bold tracking-[0.24em] text-charcoal/45">
-                <span aria-hidden className="h-px w-10 bg-charcoal/25" />
-                COMING SOON
+              <p className="mt-9 max-w-[28em] text-[15px] leading-[2.1] text-charcoal/70 md:text-[16px]">
+                なぜこの会社を始めたのか。代表の中根が、noteに綴っています。
               </p>
-              <p className="mt-6 max-w-[28em] text-[15px] leading-[2.1] text-charcoal/70 md:text-[16px]">
-                なぜこの会社を始めたのか。整理ができしだい、noteで公開します。
-              </p>
+              <ExternalLink href="https://note.com/momentsshare/n/nfa3032dd2ed9" className="mt-8">
+                noteで読む
+              </ExternalLink>
             </Reveal>
           </div>
         </section>
