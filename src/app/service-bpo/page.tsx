@@ -61,26 +61,6 @@ const jsonLd = {
   },
 };
 
-/* 「営業代行はしているか」はよく聞かれ、AI検索でも問われやすい。
-   ヒーローの1行と「お受けしていないこと」に書いた内容を、そのままQ&Aにして
-   FAQPage の構造化データにも載せる（表示と機械可読を一致させる） */
-const faqs = [
-  {
-    q: "営業代行（テレアポ・訪問営業）はお願いできますか？",
-    a: "営業代行（テレアポ・訪問営業）は行っていません。成果が相手次第になる仕事は、お引き受けしていません。お受けしているのは、事務代行・SNS代行・CS代行の3つです。",
-  },
-];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((f) => ({
-    "@type": "Question",
-    "name": f.q,
-    "acceptedAnswer": { "@type": "Answer", "text": f.a },
-  })),
-};
-
 const painPoints = [
   "求人を出しても応募が来ない",
   "社員が事務作業に追われている",
@@ -95,8 +75,8 @@ const painPoints = [
    以前は「営業支援（リスト作成・アポイント）」と「その他（外部に任せられる
    仕事を一緒に考えます）」も並べていたが、どちらも外した。
 
-   営業支援＝営業代行は、成果が相手次第で、こちらで減らしようがない仕事。
-   「人がやらなくてもいい仕事を減らす」という会社がやる仕事ではない。
+   営業代行は、ご要望があれば個別にご相談に乗る。ただしサイトには載せない
+   （「受けない」とも書かない。2026年12月に方針を変更）。
    「その他」は、業務の範囲を決めておく意味を自分で打ち消していた。
    事務は放っておくと際限なく増えるので、受ける範囲は書いておく。
 
@@ -106,14 +86,6 @@ const services = [
   { title: "SNS代行", desc: "投稿企画・作成・運用など" },
   { title: "CS代行", desc: "顧客対応・フォロー・継続支援など" },
 ];
-
-/* お受けしていない仕事。書いている会社は少ないので、書くと効く。
-   断る理由が、そのまま自社の考え方の説明になっている */
-const notServices = {
-  title: "営業代行",
-  reason:
-    "成果が相手次第になる仕事は、お引き受けしていません。私たちが引き受けるのは、減らせる仕事です。",
-};
 
 const team = [
   { label: "専門人材", desc: "各領域の経験を持つプロフェッショナル" },
@@ -136,10 +108,6 @@ export default function ServiceBPO() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Nav heroTone="dark" />
       <main id="main-content">
@@ -166,10 +134,6 @@ export default function ServiceBPO() {
             </h1>
             <p className="mt-8 max-w-xl text-[15px] md:text-[16px] leading-[2] text-white/80">
               採用して人を増やす前に、仕事を外に出すという選択肢があります。事務。SNS。カスタマーサクセス。必要な仕事を、必要な分だけ支えます。
-            </p>
-            {/* タイトル・トップページから「営業」を外したので、ここで先に言い切る */}
-            <p className="mt-4 max-w-xl text-[13px] md:text-[14px] leading-[1.9] text-white/65">
-              ※営業代行（テレアポ・訪問営業）は行っていません。
             </p>
             <Link
               href="/contact"
@@ -247,22 +211,6 @@ export default function ServiceBPO() {
                 置いていたが、外した。商談で話せばいい条件を、サイトで先に
                 説明していた。読む人がこの段階で知りたいのは、何を頼めるかであって、
                 契約の決まりではない */}
-            {/* お受けしていない仕事。「何でもやります」と書く会社が多いので、
-                書いてあるだけで目にとまる。断る理由が考え方の説明になる */}
-            <div className="mt-12 border border-charcoal/15 bg-ivory p-6 md:mt-16 md:p-8">
-              <p className="text-[12px] font-bold tracking-[0.16em] text-charcoal/55">
-                お受けしていないこと
-              </p>
-              <p
-                className="mt-3 text-charcoal font-semibold leading-[1.4] tracking-[-0.02em]"
-                style={{ fontSize: "clamp(18px, 2vw, 24px)" }}
-              >
-                {notServices.title}
-              </p>
-              <p className="mt-3 max-w-[34em] text-[14px] leading-[1.95] text-charcoal/75 md:text-[15px]">
-                {notServices.reason}
-              </p>
-            </div>
           </div>
         </section>
 
