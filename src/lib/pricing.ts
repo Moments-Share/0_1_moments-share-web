@@ -21,6 +21,9 @@
 /** 料金の下限。空文字のあいだは金額を表示しない */
 export const PRICE_FROM = "月額15万円";
 
+/** 税の扱い。金額の横に小さく出す */
+export const PRICE_TAX = "税別";
+
 /** 下限の金額（構造化データ用。円） */
 export const PRICE_FROM_YEN = 150000;
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/Nav";
 import { BookingLink } from "@/components/ui/BookingLink";
 import { DeckEmbed } from "@/components/ui/DeckEmbed";
-import { PRICE_FROM, PRICE_FROM_YEN, hasPrice, priceFactors, priceSteps } from "@/lib/pricing";
+import { PRICE_FROM, PRICE_FROM_YEN, PRICE_TAX, hasPrice, priceFactors, priceSteps } from "@/lib/pricing";
 import { SitePhoto, SitePhotoFill } from "@/components/ui/SitePhoto";
 import { dxCases } from "@/data/dx-cases";
 import { dxResults } from "@/data/dx-results";
@@ -123,7 +123,7 @@ const faqs = [
   },
   {
     q: "費用はどのくらいかかりますか？",
-    a: "伴走支援は月額15万円からです。スポットでのご依頼は、内容を伺ってからお見積りします。対象となる業務の数、自動化の深さ、伴走の期間によって金額が決まります。",
+    a: "伴走支援は月額15万円（税別）からです。スポットでのご依頼は、内容を伺ってからお見積りします。対象となる業務の数、自動化の深さ、伴走の期間によって金額が決まります。",
   },
   {
     q: "相談に費用はかかりますか？",
@@ -187,6 +187,7 @@ const jsonLd = {
       "minPrice": PRICE_FROM_YEN,
       "priceCurrency": "JPY",
       "unitText": "月額（伴走支援）",
+      "valueAddedTaxIncluded": false,
     },
   },
   "provider": {
@@ -712,11 +713,12 @@ export default function ServiceDX() {
                       {PRICE_FROM}
                     </span>
                     <span className="text-[16px] font-bold text-sage-ink">〜</span>
+                    <span className="text-[13px] font-medium text-charcoal/60">（{PRICE_TAX}）</span>
                   </p>
                 ) : null}
                 <p className="mt-7 max-w-[32em] text-[15px] md:text-[16px] leading-[2] text-charcoal/80">
                   {hasPrice
-                    ? `伴走支援は${PRICE_FROM}からです。スポットでのご依頼は、内容を伺ってからお見積りします。減らせる仕事は会社ごとに違うので、対象が決まってから金額をお出ししています。`
+                    ? `伴走支援は${PRICE_FROM}（${PRICE_TAX}）からです。スポットでのご依頼は、内容を伺ってからお見積りします。減らせる仕事は会社ごとに違うので、対象が決まってから金額をお出ししています。`
                     : "決まった料金表はありません。減らせる仕事は会社ごとに違うので、対象が決まってから金額をお出ししています。"}
                 </p>
 

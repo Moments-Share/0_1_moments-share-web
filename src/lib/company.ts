@@ -34,7 +34,7 @@ export const company = {
    * プロフィール固有のID（cid）で開く形にしている。
    * 緯度・経度もプロフィールの位置から取った値。
    */
-  mapUrl: "https://maps.google.com/?cid=8294603765751296729",
+  mapUrl: "https://www.google.com/maps?cid=8294603765751296729",
   geo: { latitude: 34.8674392, longitude: 137.052902 },
   founded: "2025年11月",
   business: "DX・AX支援／BPO／地域プロデュース",
