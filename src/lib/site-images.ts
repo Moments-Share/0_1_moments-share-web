@@ -202,6 +202,8 @@ export const newsImages: Record<string, SiteImage> = {
   "kinniku-matsuri-press": siteImages.regionEventStage,
   "saiyo-marke-ax-seminar": siteImages.seminarSaiyoAx,
   "ai-agent-workshop": siteImages.workshopAiAgent,
+  /* TODO: セミナーチラシの画像をもらったら差し替える。それまでは既存のDXの写真 */
+  "nishio-cci-ai-workshop": siteImages.dxImage,
 };
 
 /* ---------------------------------------------------------------
