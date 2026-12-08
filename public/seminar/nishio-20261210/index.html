@@ -23,6 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans
 .hero h1 .ln span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(5px);animation:ch .7s ease forwards}
 @keyframes ch{to{opacity:1;transform:none;filter:none}}
 .ev{position:relative;margin:16px 0 0;font-size:14px;color:#C9D6EA;opacity:0;animation:fade .8s ease 2.3s forwards}
+.ev .theme{display:inline-block;margin:6px 0;font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
 @keyframes fade{to{opacity:1}}
 .wave{display:block;width:100%;height:28px;margin-top:-1px;color:#16365A}
 main{max-width:600px;margin:0 auto;padding:22px 16px 40px}
@@ -70,7 +71,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <section class="hero" style="margin-top:0">
 <div class="sky" id="sky" aria-hidden="true"></div>
 <h1 id="msg" aria-label="ご参加いただき、ありがとうございます。"><span class="ln">ご参加いただき、</span><span class="ln">ありがとうございます。</span></h1>
-<p class="ev">生成AI×業務改善 実践ワークショップ<br>2026年12月10日｜西尾商工会議所</p>
+<p class="ev">生成AI×業務改善 実践ワークショップ<br><span class="theme">人を増やす前に、仕事を減らそう。</span><br>2026年12月10日｜西尾商工会議所</p>
 </section>
 <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V10C330 30 270 30 200 16S70 2 0 18Z" fill="currentColor"/></svg>
 <main class="go">
@@ -114,7 +115,7 @@ const gifts=[
 ];
 const links=[
   {t:'YouTube',url:'',yt:true},
-  {t:'X',url:'https://x.com/momentsshare_'},
+  {t:'X',url:'https://x.com/aikouhou_nishio'},
   {t:'Instagram',url:'https://instagram.com/momentsshare'},
   {t:'note',url:'https://note.com/momentsshare'},
   {t:'会社サイト',url:'/'}
@@ -126,10 +127,11 @@ const types=[
  {t:'紙の日報・メモを表にする',use:'手書きの日報、伝票、アンケート（写真を添えて）',p:'添付した写真の【日報】を読み取って、表にしてください。\n列：【日付／品番／数量／不良数／作業時間】\n読めない文字や自信がない数字は、推測せず【要確認】と書いてください。\n最後に、表の行数を教えてください。'},
  {t:'集計してもらう',use:'売上、在庫、アンケートの数字（表を添えて）',p:'添付した表を集計してください。\n切り口：【品番別／日別／担当別】\n出してほしいもの：合計、平均、【不良率】\n最後に、気づいた点を3つ、根拠の数字つきで書いてください。'}
 ];
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':'';
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>';
-document.getElementById('list').innerHTML=gifts.filter(g=>g.url).map(g=>'<a class="it'+(g.main?' main':'')+'" href="'+esc(g.url)+'"><i style="background:'+g.c+'"></i><span><b>'+esc(g.t)+'</b><small>'+esc(g.s)+'</small></span>'+arrow+'</a>').join('');
-document.getElementById('sns').innerHTML=links.filter(l=>l.url).map(l=>'<a'+(l.yt?' class="yt"':'')+' href="'+esc(l.url)+'">'+esc(l.t)+'</a>').join('');
+document.getElementById('list').innerHTML=gifts.filter(g=>g.url).map(g=>'<a class="it'+(g.main?' main':'')+'" href="'+esc(g.url)+'"'+ext(g.url)+'><i style="background:'+g.c+'"></i><span><b>'+esc(g.t)+'</b><small>'+esc(g.s)+'</small></span>'+arrow+'</a>').join('');
+document.getElementById('sns').innerHTML=links.filter(l=>l.url).map(l=>'<a'+(l.yt?' class="yt"':'')+' href="'+esc(l.url)+'"'+ext(l.url)+'>'+esc(l.t)+'</a>').join('');
 const list=document.getElementById('typeList');
 list.innerHTML=types.map((x,i)=>'<article class="type"><h3>'+esc(x.t)+'</h3><p class="use">'+esc(x.use)+'</p><pre id="p'+i+'">'+esc(x.p)+'</pre><div class="row"><button class="copy" type="button" data-i="'+i+'">コピーする</button><span class="ok" id="ok'+i+'" aria-live="polite"></span></div></article>').join('');
 list.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const i=b.dataset.i,ok=document.getElementById('ok'+i);
