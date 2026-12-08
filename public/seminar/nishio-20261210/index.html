@@ -201,6 +201,7 @@ const gifts=[
   {t:'AIへの「指示の型」',s:'このページの下にあります。コピーしてそのまま使えます',url:'#types',c:'#2FCCDD',main:true},
   {t:'業務分解と情報設計シート',s:'ワークで使ったシート（PDF）。社内でもう一度使えます',url:'https://drive.google.com/file/d/1ev5CEii8Lj2bbLqq0G2nYRtcMrYQTWAv/view',c:'#F6A93B'},
   {t:'生成AI活用 セキュリティチェックシート',s:'AIに頼む前の12の確認項目（PDF）',url:'https://drive.google.com/file/d/11zBBnCytIZXCrgX1cCNp_w41GV6Hd9Rc/view',c:'#EF5B6B'},
+  {t:'Notionの解説ページ（受講者限定）',s:'今回の受講者の皆さん限定で公開します',url:'',soon:true,c:'#8A4FD8'},
   {t:'このあとの3つ',s:'YouTubeで復習／毎週のAI講座（企画中）／30分の無料相談',url:'#course',c:'#3D7BEF'}
 ];
 const links=[
@@ -222,7 +223,7 @@ const types=[
 const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':'';
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>';
-document.getElementById('list').innerHTML=gifts.filter(g=>g.url).map(g=>'<a class="it'+(g.main?' main':'')+'" href="'+esc(g.url)+'"'+ext(g.url)+'><i style="background:'+g.c+'"></i><span><b>'+esc(g.t)+'</b><small>'+esc(g.s)+'</small></span>'+arrow+'</a>').join('');
+document.getElementById('list').innerHTML=gifts.filter(g=>g.url||g.soon).map(g=>g.url?'<a class="it'+(g.main?' main':'')+'" href="'+esc(g.url)+'"'+ext(g.url)+'><i style="background:'+g.c+'"></i><span><b>'+esc(g.t)+'</b><small>'+esc(g.s)+'</small></span>'+arrow+'</a>':'<div class="it"><i style="background:'+g.c+'"></i><span><b>'+esc(g.t)+'</b><small>'+esc(g.s)+'（公開したらここにリンクが出ます）</small></span><span></span></div>').join('');
 document.getElementById('sns').innerHTML=links.filter(l=>l.url).map(l=>'<a'+(l.yt?' class="yt"':'')+' href="'+esc(l.url)+'"'+ext(l.url)+'>'+esc(l.t)+'</a>').join('');
 const list=document.getElementById('typeList');
 list.innerHTML=types.map((x,i)=>'<article class="type"><h3>'+esc(x.t)+'</h3><p class="use">'+esc(x.use)+'</p><pre id="p'+i+'">'+esc(x.p)+'</pre><div class="row"><button class="copy" type="button" data-i="'+i+'">コピーする</button><span class="ok" id="ok'+i+'" aria-live="polite"></span></div></article>').join('');
