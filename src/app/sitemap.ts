@@ -21,6 +21,8 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/", priority: 1.0, changeFrequency: "monthly" },
   { path: "/about", priority: 0.9, changeFrequency: "monthly" },
   { path: "/service-dx", priority: 0.9, changeFrequency: "monthly" },
+  // Core Shift LP（Canva 提案資料をそのまま載せたページ）
+  { path: "/service-dx/core-shift", priority: 0.7, changeFrequency: "monthly" },
   { path: "/service-bpo", priority: 0.8, changeFrequency: "monthly" },
   { path: "/service-produce", priority: 0.8, changeFrequency: "monthly" },
   // 西尾働き方図鑑。外部媒体（Instagram / note）の入口ページ

@@ -270,6 +270,13 @@ export default function ServiceDX() {
               </Link>
               {/* 話す内容が決まっている人向けの近道。フォームと同格に置く */}
               <BookingLink variant="onGreen" />
+              {/* Canva の提案資料をそのまま載せたLP（/service-dx/core-shift） */}
+              <Link
+                href="/service-dx/core-shift"
+                className="inline-block text-[14px] font-bold text-white/85 border-b border-white/40 pb-0.5 hover:text-white hover:border-white transition-colors"
+              >
+                サービス資料をこのサイトで見る →
+              </Link>
             </div>
           </div>
         </section>
@@ -952,6 +959,16 @@ export default function ServiceDX() {
               <h2 className="text-charcoal font-semibold leading-[1.2] tracking-[-0.02em]" style={{ fontSize: "clamp(24px, 3.2vw, 42px)" }}>
                 資料で詳しく。
               </h2>
+              <p className="mt-6 text-[15px] leading-[2] text-charcoal/75">
+                提案資料の内容は{" "}
+                <Link
+                  href="/service-dx/core-shift"
+                  className="border-b border-navy-ink/40 pb-0.5 font-bold text-navy-ink transition-colors hover:border-deep-green hover:text-deep-green"
+                >
+                  サービスのご案内ページ →
+                </Link>{" "}
+                でもご覧いただけます。
+              </p>
               <DeckEmbed />
             </div>
           </div>
