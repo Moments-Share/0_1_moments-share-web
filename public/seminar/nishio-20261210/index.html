@@ -23,6 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans
 .hero h1 .ln span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(5px);animation:ch .7s ease forwards}
 @keyframes ch{to{opacity:1;transform:none;filter:none}}
 .ev{position:relative;margin:16px 0 0;font-size:14px;color:#C9D6EA;opacity:0;animation:fade .8s ease 2.3s forwards}
+.ev .theme{display:inline-block;margin:6px 0;font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
 @keyframes fade{to{opacity:1}}
 .wave{display:block;width:100%;height:28px;margin-top:-1px;color:#16365A}
 main{max-width:600px;margin:0 auto;padding:22px 16px 40px}
@@ -70,7 +71,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <section class="hero" style="margin-top:0">
 <div class="sky" id="sky" aria-hidden="true"></div>
 <h1 id="msg" aria-label="ご参加いただき、ありがとうございます。"><span class="ln">ご参加いただき、</span><span class="ln">ありがとうございます。</span></h1>
-<p class="ev">生成AI×業務改善 実践ワークショップ<br>2026年12月10日｜西尾商工会議所</p>
+<p class="ev">生成AI×業務改善 実践ワークショップ<br><span class="theme">人を増やす前に、仕事を減らそう。</span><br>2026年12月10日｜西尾商工会議所</p>
 </section>
 <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V10C330 30 270 30 200 16S70 2 0 18Z" fill="currentColor"/></svg>
 <main class="go">
