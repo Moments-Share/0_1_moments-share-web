@@ -83,12 +83,16 @@ details.flow summary{cursor:pointer;font-weight:700}
 .tl li:first-child{border-top:0}
 .tl .t{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .tl small{color:var(--muted)}
-.plan{border:2px dashed var(--harbor);border-radius:16px;padding:18px;font-size:15px}
-.plan .badge{display:inline-block;background:#F6A93B;color:#1A274B;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:8px}
-.plan p{margin:0}
-.plan ol{margin:10px 0;padding-left:1.6em}
-.plan ol li{padding:2px 0}
-.plan .meta{color:var(--muted);font-size:14px}
+.steps3{display:grid;gap:10px}
+.st{display:block;background:var(--tile);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;border-left:6px solid var(--harbor)}
+a.st:hover{outline:2px solid var(--harbor)}
+a.st:focus-visible{outline:3px solid #2FCCDD;outline-offset:2px}
+.st .no{display:inline-block;font-size:13px;font-weight:700;color:var(--harbor);margin-bottom:2px}
+.st b{display:block;font-size:18px;line-height:1.4}
+.st small{display:block;color:var(--muted);font-size:14px;line-height:1.6}
+.st.plan{border-left-color:#F6A93B}
+.st.plan .no{color:#A86A12}
+.st ol{margin:8px 0;padding-left:1.6em;font-size:14px}
 footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.b{display:none}.hero h1 .ln span,.ev,.go{animation:none;opacity:1;transform:none;filter:none}}
 </style>
@@ -160,17 +164,15 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <section id="next">
 <div class="next">
 <h2>明日の朝、ひとつだけ試してみる</h2>
-<p>業務分解シートに書いた「明日からやること」を、上の指示の型で1回だけ試してください。</p>
-<p>自社の業務に合わせて設計したい方は、Core Shiftが一緒に設計します。支援のあとには<b>業務フロー図・判断ロジック・マニュアル</b>が残るので、いつでも人に戻せて、AIにも任せられます。</p>
-<p><a href="https://calendar.app.google/gntWPPSXHebs2we97" target="_blank" rel="noopener noreferrer">30分の無料相談を予約する</a></p>
+<p>業務分解シートに書いた「明日からやること」を、上の指示の型で1回だけ試してください。続けたい方は、下の3つからどうぞ。</p>
 </div>
 </section>
 
 <section id="course">
-<div class="plan">
-<span class="badge">企画中</span>
-<h2>毎週のAI講座（全8回）</h2>
-<p>今日の「自分の仕事を1つ、AIで動かす」を、毎週1テーマずつ続ける講座を企画しています。1回ずつ完結するので、途中から・1回だけの参加もできるようにする予定です。</p>
+<h2>このあとの3つ</h2>
+<div class="steps3">
+<a class="st" href="https://www.youtube.com/@momentsshare" target="_blank" rel="noopener noreferrer"><span class="no">1｜無料</span><b>YouTubeで復習</b><small>今日のデモの続きと、取り上げられなかった「スケジュール管理」</small></a>
+<div class="st plan"><span class="no">2｜企画中</span><b>毎週のAI講座（全8回）</b><small>今日の「自分の仕事を1つ、AIで動かす」を毎週1テーマずつ。1回完結で途中参加もできる予定です</small>
 <ol>
 <li>頼み方の基本と安全（指示の型・渡していい情報）</li>
 <li>文書・メールの下書き</li>
@@ -181,7 +183,8 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <li>自社の仕事を分解して、AIに任せる所を決める</li>
 <li>発表会：動かした仕事を1つ見せ合う</li>
 </ol>
-<p class="meta">西尾市内のコワーキングスペースで、毎週木曜19:00〜20:30、2027年1月スタートを予定しています。日程・会場・参加費が決まり次第、YouTubeとXでお知らせします。</p>
+<small>西尾市内のコワーキングスペースで、毎週木曜19:00〜20:30、2027年1月スタートを予定。日程・会場・参加費が決まり次第、YouTubeとXでお知らせします。</small></div>
+<a class="st" href="https://calendar.app.google/gntWPPSXHebs2we97" target="_blank" rel="noopener noreferrer"><span class="no">3｜無料</span><b>30分の無料相談</b><small>自社の業務に合わせて一緒に設計します。支援のあとには業務フロー図・判断ロジック・マニュアルが残り、いつでも人に戻せて、AIにも任せられます</small></a>
 </div>
 </section>
 
@@ -198,8 +201,7 @@ const gifts=[
   {t:'AIへの「指示の型」',s:'このページの下にあります。コピーしてそのまま使えます',url:'#types',c:'#2FCCDD',main:true},
   {t:'業務分解と情報設計シート',s:'ワークで使ったシート（PDF）。社内でもう一度使えます',url:'https://drive.google.com/file/d/1ev5CEii8Lj2bbLqq0G2nYRtcMrYQTWAv/view',c:'#F6A93B'},
   {t:'生成AI活用 セキュリティチェックシート',s:'AIに頼む前の12の確認項目（PDF）',url:'https://drive.google.com/file/d/11zBBnCytIZXCrgX1cCNp_w41GV6Hd9Rc/view',c:'#EF5B6B'},
-  {t:'今回取り上げられなかったデモはこちら',s:'スケジュール管理（アンケートから抜粋）。YouTubeで見られます',url:'https://www.youtube.com/@momentsshare',c:'#C4302B'},
-  {t:'30分の無料相談を予約する',s:'自社の業務に合わせて一緒に設計します',url:'https://calendar.app.google/gntWPPSXHebs2we97',c:'#3D7BEF'}
+  {t:'このあとの3つ',s:'YouTubeで復習／毎週のAI講座（企画中）／30分の無料相談',url:'#course',c:'#3D7BEF'}
 ];
 const links=[
   {t:'YouTube',url:'https://www.youtube.com/@momentsshare',yt:true},
