@@ -83,6 +83,20 @@ details.flow summary{cursor:pointer;font-weight:700}
 .tl li:first-child{border-top:0}
 .tl .t{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .tl small{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.split a{display:block;border-radius:16px;padding:14px;text-decoration:none;background:var(--harbor);color:#fff}
+.split a.g{background:#F6A93B;color:#1A274B}
+.split span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);font-weight:700;font-size:14px}
+.split b{display:block;font-size:17px;line-height:1.4;margin-top:6px}
+.split small{display:block;font-size:13px;opacity:.9}
+.part{margin-top:28px;padding-top:4px}
+.pl{margin:0;font-size:13px;font-weight:700;color:var(--harbor);letter-spacing:.04em}
+.gift .pl{color:#A86A12}
+.ph{font-size:24px;margin:2px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--harbor)}
+.gift .ph{border-color:#F6A93B}
+.gift{margin-top:40px}
+.st.faq{border-left-color:#8A4FD8}
+.st.faq .no{color:#8A4FD8}
 .steps3{display:grid;gap:10px}
 .st{display:block;background:var(--tile);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;border-left:6px solid var(--harbor)}
 a.st:hover{outline:2px solid var(--harbor)}
@@ -106,8 +120,15 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 </section>
 <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V10C330 30 270 30 200 16S70 2 0 18Z" fill="currentColor"/></svg>
 <main class="go">
-<h2>参加者特典</h2>
+<nav class="split" aria-label="このページの中身">
+<a href="#lecture"><span>1</span><b>今日の講義で使うもの</b><small>指示の型・シート</small></a>
+<a href="#gift" class="g"><span>2</span><b>参加者特典</b><small>FAQ（12/14まで）・動画・相談</small></a>
+</nav>
+<section id="lecture" class="part">
+<p class="pl">1｜講義中に使います</p>
+<h2 class="ph">今日の講義で使うもの</h2>
 <div class="list" id="list"></div>
+</section>
 
 <section id="types">
 <h2>AIへの「指示の型」</h2>
@@ -164,15 +185,17 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <section id="next">
 <div class="next">
 <h2>明日の朝、ひとつだけ試してみる</h2>
-<p>業務分解シートに書いた「明日からやること」を、上の指示の型で1回だけ試してください。続けたい方は、下の3つからどうぞ。</p>
+<p>業務分解シートに書いた「明日からやること」を、上の指示の型で1回だけ試してください。</p>
 </div>
 </section>
 
-<section id="course">
-<h2>このあとの3つ</h2>
+<section id="gift" class="part gift">
+<p class="pl">2｜ご参加いただいた方へ</p>
+<h2 class="ph">参加者特典</h2>
 <div class="steps3">
-<a class="st" href="https://www.youtube.com/@momentsshare" target="_blank" rel="noopener noreferrer"><span class="no">1｜無料</span><b>YouTubeで復習</b><small>今日のデモの続きと、取り上げられなかった「スケジュール管理」</small></a>
-<div class="st plan"><span class="no">2｜企画中</span><b>毎週のAI講座（全8回）</b><small>今日の「自分の仕事を1つ、AIで動かす」を毎週1テーマずつ。1回完結で途中参加もできる予定です</small>
+<a class="st faq" href="https://app.notion.com/p/AI-FAQ-430dc1cab5158196aec1d38cdd834144?source=copy_link" target="_blank" rel="noopener noreferrer"><span class="no">受講者限定｜12月14日（月）まで</span><b>AI研修参加者向け｜よくある質問まとめ</b><small>研修後に迷ったら。23の質問に、ひとことの回答と詳しい解説（Notion）</small></a>
+<a class="st" href="https://www.youtube.com/@momentsshare" target="_blank" rel="noopener noreferrer"><span class="no">無料</span><b>YouTubeで復習</b><small>今日のデモの続きと、取り上げられなかった「スケジュール管理」</small></a>
+<div class="st plan"><span class="no">企画中</span><b>毎週のAI講座（全8回）</b><small>今日の「自分の仕事を1つ、AIで動かす」を毎週1テーマずつ。1回完結で途中参加もできる予定です</small>
 <ol>
 <li>頼み方の基本と安全（指示の型・渡していい情報）</li>
 <li>文書・メールの下書き</li>
@@ -184,7 +207,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <li>発表会：動かした仕事を1つ見せ合う</li>
 </ol>
 <small>西尾市内のコワーキングスペースで、毎週木曜19:00〜20:30、2027年1月スタートを予定。日程・会場・参加費が決まり次第、YouTubeとXでお知らせします。</small></div>
-<a class="st" href="https://calendar.app.google/gntWPPSXHebs2we97" target="_blank" rel="noopener noreferrer"><span class="no">3｜無料</span><b>30分の無料相談</b><small>自社の業務に合わせて一緒に設計します。支援のあとには業務フロー図・判断ロジック・マニュアルが残り、いつでも人に戻せて、AIにも任せられます</small></a>
+<a class="st" href="https://calendar.app.google/gntWPPSXHebs2we97" target="_blank" rel="noopener noreferrer"><span class="no">無料</span><b>30分の無料相談</b><small>自社の業務に合わせて一緒に設計します。支援のあとには業務フロー図・判断ロジック・マニュアルが残り、いつでも人に戻せて、AIにも任せられます</small></a>
 </div>
 </section>
 
@@ -198,11 +221,9 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 {
 /* リンクの差し替えはここだけ。url が空のものは表示しない */
 const gifts=[
-  {t:'AIへの「指示の型」',s:'このページの下にあります。コピーしてそのまま使えます',url:'#types',c:'#2FCCDD',main:true},
-  {t:'業務分解と情報設計シート',s:'ワークで使ったシート（PDF）。社内でもう一度使えます',url:'https://drive.google.com/file/d/1ev5CEii8Lj2bbLqq0G2nYRtcMrYQTWAv/view',c:'#F6A93B'},
-  {t:'生成AI活用 セキュリティチェックシート',s:'AIに頼む前の12の確認項目（PDF）',url:'https://drive.google.com/file/d/11zBBnCytIZXCrgX1cCNp_w41GV6Hd9Rc/view',c:'#EF5B6B'},
-  {t:'AI研修参加者向け｜よくある質問まとめ',s:'受講者限定・閲覧は12月14日（月）まで。研修後に迷ったら、23の質問と解説で確認できます（Notion）',url:'https://app.notion.com/p/AI-FAQ-430dc1cab5158196aec1d38cdd834144?source=copy_link',c:'#8A4FD8'},
-  {t:'このあとの3つ',s:'YouTubeで復習／毎週のAI講座（企画中）／30分の無料相談',url:'#course',c:'#3D7BEF'}
+  {t:'AIへの「指示の型」①〜⑦',s:'このすぐ下。デモのあとの「やってみよう」とワークで、コピーして使います',url:'#types',c:'#2FCCDD',main:true},
+  {t:'業務分解と情報設計シート',s:'最後のワークで使うシート（PDF）。社内でもう一度使えます',url:'https://drive.google.com/file/d/1ev5CEii8Lj2bbLqq0G2nYRtcMrYQTWAv/view',c:'#F6A93B'},
+  {t:'生成AI活用 セキュリティチェックシート',s:'AIに頼む前の12の確認項目（PDF）',url:'https://drive.google.com/file/d/11zBBnCytIZXCrgX1cCNp_w41GV6Hd9Rc/view',c:'#EF5B6B'}
 ];
 const links=[
   {t:'YouTube',url:'https://www.youtube.com/@momentsshare',yt:true},
