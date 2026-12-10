@@ -83,6 +83,22 @@ details.flow summary{cursor:pointer;font-weight:700}
 .tl li:first-child{border-top:0}
 .tl .t{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .tl small{color:var(--muted)}
+.faqref{margin:10px 0 0;font-size:14px}
+.faqref a{color:#8A4FD8;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.split a{display:block;border-radius:16px;padding:14px;text-decoration:none;background:var(--harbor);color:#fff}
+.split a.g{background:#F6A93B;color:#1A274B}
+.split span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);font-weight:700;font-size:14px}
+.split b{display:block;font-size:17px;line-height:1.4;margin-top:6px}
+.split small{display:block;font-size:13px;opacity:.9}
+.part{margin-top:28px;padding-top:4px}
+.pl{margin:0;font-size:13px;font-weight:700;color:var(--harbor);letter-spacing:.04em}
+.gift .pl{color:#A86A12}
+.ph{font-size:24px;margin:2px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--harbor)}
+.gift .ph{border-color:#F6A93B}
+.gift{margin-top:40px}
+.st.faq{border-left-color:#8A4FD8}
+.st.faq .no{color:#8A4FD8}
 .steps3{display:grid;gap:10px}
 .st{display:block;background:var(--tile);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;border-left:6px solid var(--harbor)}
 a.st:hover{outline:2px solid var(--harbor)}
@@ -106,8 +122,15 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 </section>
 <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V10C330 30 270 30 200 16S70 2 0 18Z" fill="currentColor"/></svg>
 <main class="go">
-<h2>参加者特典</h2>
+<nav class="split" aria-label="このページの中身">
+<a href="#lecture"><span>1</span><b>今日の講義で使うもの</b><small>指示の型・シート</small></a>
+<a href="#gift" class="g"><span>2</span><b>参加者特典</b><small>動画・講座・無料相談</small></a>
+</nav>
+<section id="lecture" class="part">
+<p class="pl">1｜講義中に使います</p>
+<h2 class="ph">今日の講義で使うもの</h2>
 <div class="list" id="list"></div>
+</section>
 
 <section id="types">
 <h2>AIへの「指示の型」</h2>
@@ -121,58 +144,19 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <div id="typeList" style="margin-top:14px"></div>
 </section>
 
-<section id="tips">
-<h2>うまくいかない時</h2>
-<div class="tips">
-<div class="tip"><b>思った内容と違う</b><span>「目的」と「誰に」を足す。AIはスペックの高い新人。言わないことはわかりません</span></div>
-<div class="tip"><b>長すぎる・かたすぎる</b><span>「200字で」「親しみやすく」と続けて頼む。最初からやり直さなくて大丈夫です</span></div>
-<div class="tip"><b>数字や事実があやしい</b><span>最後は必ず人が確かめる。数字は元の資料と1か所は照らし合わせる</span></div>
-</div>
-</section>
-
-<section id="tools">
-<h2>「どのツールを使えばいい？」</h2>
-<div class="goal"><b>よくある質問への答え</b>何を使うかより、自社にどんな業務があって、何に困っているかを言葉にすることが先です。ツールは最後に選びます。</div>
-<div class="order">
-<div class="ostep"><b class="k" style="background:#1A274B">① 目的と課題</b><span>何のために、何を減らしたいか</span></div>
-<div class="ostep"><b class="k" style="background:#C97A45">② 今の仕事を見る</b><span>流れ・かかる時間・使っている道具・詰まっている所<small>業務分解シートで書いたこと</small></span></div>
-</div>
-<div class="three3">
-<div class="t3" style="border-color:#AFC0D6"><b>AI・自動化に任せる</b><span>ChatGPT・Claude・Gemini、Yoom・Make・Zapier・n8n・Dify など</span></div>
-<div class="t3" style="border-color:#7FB894"><b>人がやる</b><span>判断する、確かめる、お客様と話す。空いた時間に何をするかを決め直す</span></div>
-<div class="t3" style="border-color:#E2C766"><b>道具に置く</b><span>Notion・Slack・Googleドキュメント・Googleドライブ など</span></div>
-</div>
-</section>
-
-<section id="flow">
-<h2>当日の流れ（ふり返り）</h2>
-<details class="flow"><summary>12/10の進め方を見る</summary>
-<p style="margin:10px 0 0;font-size:15px"><b>今日のゴール：</b>自分の仕事を1つ、AIで動かしてみる。そして「明日からやること」を1つ決めて帰る。</p>
-<ol class="tl">
-<li><span class="t">19:00</span><span>はじめに <small>自己紹介、プランでできることが変わる</small></span></li>
-<li><span class="t">19:05</span><span>つかむ <small>AIにチラシを描いてもらう、使い方の3段階</small></span></li>
-<li><span class="t">19:15</span><span>アンケートから <small>悩みトップ3、業種ごとの困りごと</small></span></li>
-<li><span class="t">19:20</span><span>考え方 <small>AIは新人、3つの設計（流れ・判断・置き場所）、安全な使い方</small></span></li>
-<li><span class="t">19:35</span><span>デモ <small>紙の日報→Excel、集計、報告メールの下書き</small></span></li>
-<li><span class="t">20:00</span><span>ワーク <small>指示の型で自分の仕事を1つ</small></span></li>
-<li><span class="t">20:30</span><span>自分の業務に置き換える <small>業務分解シート、明日からやることを1つ</small></span></li>
-<li><span class="t">20:45</span><span>まとめ <small>最初に頼んだ仕事の結果、このあとの一歩</small></span></li>
-</ol>
-</details>
-</section>
-
 <section id="next">
 <div class="next">
 <h2>明日の朝、ひとつだけ試してみる</h2>
-<p>業務分解シートに書いた「明日からやること」を、上の指示の型で1回だけ試してください。続けたい方は、下の3つからどうぞ。</p>
+<p>業務分解シートに書いた「明日からやること」を、上の指示の型で1回だけ試してください。</p>
 </div>
 </section>
 
-<section id="course">
-<h2>このあとの3つ</h2>
+<section id="gift" class="part gift">
+<p class="pl">2｜ご参加いただいた方へ</p>
+<h2 class="ph">参加者特典</h2>
 <div class="steps3">
-<a class="st" href="https://www.youtube.com/@momentsshare" target="_blank" rel="noopener noreferrer"><span class="no">1｜無料</span><b>YouTubeで復習</b><small>今日のデモの続きと、取り上げられなかった「スケジュール管理」</small></a>
-<div class="st plan"><span class="no">2｜企画中</span><b>毎週のAI講座（全8回）</b><small>今日の「自分の仕事を1つ、AIで動かす」を毎週1テーマずつ。1回完結で途中参加もできる予定です</small>
+<a class="st" href="https://www.youtube.com/@momentsshare" target="_blank" rel="noopener noreferrer"><span class="no">近日公開</span><b>YouTube（近日公開）</b><small>今日のデモの続きと、取り上げられなかった「スケジュール管理」の動画を近日公開します。チャンネル登録してお待ちください</small></a>
+<div class="st plan"><span class="no">企画中</span><b>毎週のAI講座（全8回）</b><small>今日の「自分の仕事を1つ、AIで動かす」を毎週1テーマずつ。1回完結で途中参加もできる予定です</small>
 <ol>
 <li>頼み方の基本と安全（指示の型・渡していい情報）</li>
 <li>文書・メールの下書き</li>
@@ -184,7 +168,7 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <li>発表会：動かした仕事を1つ見せ合う</li>
 </ol>
 <small>西尾市内のコワーキングスペースで、毎週木曜19:00〜20:30、2027年1月スタートを予定。日程・会場・参加費が決まり次第、YouTubeとXでお知らせします。</small></div>
-<a class="st" href="https://calendar.app.google/gntWPPSXHebs2we97" target="_blank" rel="noopener noreferrer"><span class="no">3｜無料</span><b>30分の無料相談</b><small>自社の業務に合わせて一緒に設計します。支援のあとには業務フロー図・判断ロジック・マニュアルが残り、いつでも人に戻せて、AIにも任せられます</small></a>
+<a class="st" href="https://calendar.app.google/gntWPPSXHebs2we97" target="_blank" rel="noopener noreferrer"><span class="no">無料</span><b>30分の無料相談</b><small>自社の業務に合わせて一緒に設計します。支援のあとには業務フロー図・判断ロジック・マニュアルが残り、いつでも人に戻せて、AIにも任せられます</small></a>
 </div>
 </section>
 
@@ -198,11 +182,9 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 {
 /* リンクの差し替えはここだけ。url が空のものは表示しない */
 const gifts=[
-  {t:'AIへの「指示の型」',s:'このページの下にあります。コピーしてそのまま使えます',url:'#types',c:'#2FCCDD',main:true},
-  {t:'業務分解と情報設計シート',s:'ワークで使ったシート（PDF）。社内でもう一度使えます',url:'https://drive.google.com/file/d/1ev5CEii8Lj2bbLqq0G2nYRtcMrYQTWAv/view',c:'#F6A93B'},
-  {t:'生成AI活用 セキュリティチェックシート',s:'AIに頼む前の12の確認項目（PDF）',url:'https://drive.google.com/file/d/11zBBnCytIZXCrgX1cCNp_w41GV6Hd9Rc/view',c:'#EF5B6B'},
-  {t:'AI研修参加者向け｜よくある質問まとめ',s:'受講者限定・閲覧は12月14日（月）まで。研修後に迷ったら、23の質問と解説で確認できます（Notion）',url:'https://app.notion.com/p/AI-FAQ-430dc1cab5158196aec1d38cdd834144?source=copy_link',c:'#8A4FD8'},
-  {t:'このあとの3つ',s:'YouTubeで復習／毎週のAI講座（企画中）／30分の無料相談',url:'#course',c:'#3D7BEF'}
+  {t:'AIへの「指示の型」①〜④',s:'このすぐ下。デモのあとの「やってみよう」とワークで、コピーして使います',url:'#types',c:'#2FCCDD',main:true},
+  {t:'業務分解と情報設計シート',s:'最後のワークで使うシート（Excel）。ダウンロードするか、自分のドライブにコピーして入力できます',url:'https://docs.google.com/spreadsheets/d/17AfR5dbv_sG3YLpt96ixVxR9fjHQpiCU/edit?usp=sharing',c:'#F6A93B'},
+  {t:'生成AI活用 セキュリティチェックシート',s:'AIに頼む前の12の確認項目（PDF）',url:'https://drive.google.com/file/d/11zBBnCytIZXCrgX1cCNp_w41GV6Hd9Rc/view',c:'#EF5B6B'}
 ];
 const links=[
   {t:'YouTube',url:'https://www.youtube.com/@momentsshare',yt:true},
@@ -214,11 +196,8 @@ const links=[
 const types=[
  {t:'型① 写真→表',use:'デモ①と同じ指示。手書きの日報、伝票、FAXの注文書の写真を添えて。3行目がないと、読めない字をそれらしく埋めてしまいます',p:'この写真の【日報】を表にして。\n列：【日付・品番・生産数・不良数】\n読めない字は「要確認」と書いて'},
  {t:'型② 集計',use:'デモ②の続き。売上、在庫、日報の表（Excel）を添えて',p:'添付した表を集計してください。\n切り口：【品番別／ライン別／日別】\n出してほしいもの：【合計、不良率】\n気づいた点を3つ、根拠の数字つきで。'},
- {t:'型③ 報告メール',use:'デモ③の続き。型②の集計のあと、同じチャットで',p:'あなたは【製造業の現場リーダー】です。\n【宛先】【社長】\n【目的】【11月の実績報告と、〇〇の判断】\n【トーン】ていねい・結論から\n【長さ】300字前後、件名つき\n【要点】上の集計結果（【合計・不良率・気になった点】）'},
- {t:'型④ 業務分解の壁打ち',use:'最後のワーク。AIの質問に答えるだけで業務分解シートが埋まり、明日やること1つと指示文まで出ます。最後の〇〇だけ書きかえてください',p:'あなたは業務改善の相談相手です。私の業務を1つ、一緒に分解します。\n進め方：質問は1回に1つ。私が答えたら次へ。全部で7つまで。\n　「分からない」と言ったら、例を2つ出して選ばせて。\n聞くこと（この順で）：\n1. 分解する業務（毎週やっていて一番時間がかかるもの）と、月の時間\n2. その業務の手順（3〜5つ）\n3. 手順ごとに使う情報（数字・名前・書類）\n最後に表を出して：手順｜使う情報｜段階（○そのまま／△加工／×渡さない）｜加工のしかた｜どこで（A無料AI／B会社契約AI／C人だけ）｜AIに任せる（○任せて人が確認／△下書きだけ／×人）｜人が確認すること\n目安：公開情報は○、お客様名・金額は△（記号・比率に）、個人情報・給与・パスワード・契約の実額は×。迷ったら一段階きびしく。\nそのあと「明日からやること1つ」と、明日使う指示文を1つ書いて。\n私の業種・役職：〇〇／〇〇'},
- {t:'型⑤ 文書・メールの下書き',use:'案内文、お礼メール、社内連絡、報告書',p:'あなたは私の会社の事務担当です。\n次の要点をもとに、【誰に】向けた【メール／案内文】の下書きを作ってください。\n目的：【例：打ち合わせ日程の調整】\nトーン：【ていねい／親しみやすく】\n長さ：【200字くらい】\n要点：\n・【　】\n・【　】\n・【　】\nわからない所は【要確認】と書いてください。'},
- {t:'型⑥ 見積書・請求書の文面',use:'見積の明細、請求の案内文',p:'次の内容で見積書の文面と明細表を作ってください。\n宛先：〇〇様\n件名：【　】\n明細（品名・数量・単価）：\n・【　】\n・【　】\n消費税は10%、合計も出してください。\n計算の途中も見せてください。'},
- {t:'型⑦ SNS投稿・お知らせ',use:'商品紹介、イベント告知、集客',p:'【誰に】向けて、【商品・サービス】を紹介するSNS投稿文を3案作ってください。\n特徴：\n・【　】\n・【　】\nトーン：【親しみやすく】\n長さ：【140字くらい】、ハッシュタグ3つ\n「必ず」「絶対」などの言い過ぎは使わないでください。'}
+ {t:'型③ 日報まとめ→報告書',use:'デモ③の続き。型①②と同じチャットで。最後に「この報告書をメールにして」と頼めば、メールにもなります',p:'ここまでの日報の表と集計をもとに、【11月】の報告書を作ってください。\n【宛先】【製造課の課長】\n【目的】【振り返りを伝え、来月の対策の判断をもらう】\n【形】A4 1枚。見出しは「数字／起きたこと／連絡事項／判断してほしいこと」\n【守ること】日報と集計にない数字や出来事は書かない。原因は決めつけず、分からない所は【要確認】\n【見本】（形だけ真似る）【先月の報告書を貼る】'},
+ {t:'型④ 業務分解の壁打ち',use:'最後のワーク。AIの質問に答えるだけで業務分解シートが埋まり、明日やること1つと指示文まで出ます。最後の〇〇だけ書きかえてください',p:'あなたは業務改善の相談相手です。私の業務を1つ、一緒に分解します。\n進め方：質問は1回に1つ。私が答えたら次へ。全部で7つまで。\n　「分からない」と言ったら、例を2つ出して選ばせて。\n聞くこと（この順で）：\n1. 分解する業務（毎週やっていて一番時間がかかるもの）と、月の時間\n2. その業務の手順（3〜5つ）\n3. 手順ごとに使う情報（数字・名前・書類）\n最後に表を出して：手順｜使う情報｜段階（○そのまま／△加工／×渡さない）｜加工のしかた｜どこで（A無料AI／B会社契約AI／C人だけ）｜AIに任せる（○任せて人が確認／△下書きだけ／×人）｜人が確認すること\n目安：公開情報は○、お客様名・金額は△（記号・比率に）、個人情報・給与・パスワード・契約の実額は×。迷ったら一段階きびしく。\nそのあと「明日からやること1つ」と、明日使う指示文を1つ書いて。\n私の業種・役職：〇〇／〇〇'}
 ];
 const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':'';
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
