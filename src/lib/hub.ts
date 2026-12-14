@@ -12,8 +12,8 @@ export const COMPANY_ORIGIN = "https://moments-share.com";
 
 export const hub = {
   name: "2.4.0 Hub",
-  /** 読み方。ロゴの表記（2＝に・4＝し・0＝お）に合わせる */
-  reading: "NISHIO HUB",
+  /** 名前の下に小さく出す読み（2＝に・4＝し・0＝お）。「2.4.0 Hub」の下なので Hub は重ねない */
+  reading: "NISHIO",
   /** ロゴのコピー */
   tagline: "挑戦が、めぐる。",
   english: "CHALLENGE. CONNECT. CREATE.",
