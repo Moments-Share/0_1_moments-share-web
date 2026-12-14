@@ -11,7 +11,9 @@ export function HubFooter({ base = "" }: { base?: string }) {
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-5 py-14 md:grid-cols-3 md:px-8">
         <div>
           <p className="text-[20px] font-black text-charcoal">{hub.name}</p>
+          <p className="text-[10px] font-bold tracking-[0.2em] text-charcoal/60">{hub.reading}</p>
           <p className="mt-2 text-[13px] font-bold text-hub-cyan">{hub.tagline}</p>
+          <p className="mt-1 text-[11px] tracking-[0.12em] text-charcoal/60">{hub.english}</p>
           <p className="mt-4 text-[13px] leading-[1.9] text-charcoal/75">{hub.address}</p>
           <p className="mt-4 text-[13px] leading-[1.9] text-charcoal/75">
             運営：
@@ -27,7 +29,8 @@ export function HubFooter({ base = "" }: { base?: string }) {
         <div>
           <p className="text-[12px] font-bold tracking-[0.12em] text-charcoal/60">このサイト</p>
           <ul className="mt-4 space-y-2.5 text-[14px] text-charcoal/80">
-            <li><a href={`${base}#plans`} className="hover:text-hub-ink">プランと料金</a></li>
+            <li><a href={`${base}#concept`} className="hover:text-hub-ink">コンセプト</a></li>
+            <li><a href={`${base}#plans`} className="hover:text-hub-ink">料金</a></li>
             <li><a href={`${base}#flow`} className="hover:text-hub-ink">利用の流れ</a></li>
             <li><a href={`${base}#faq`} className="hover:text-hub-ink">よくある質問</a></li>
             <li><a href={`${base}board/`} className="hover:text-hub-ink">やってみたいボード</a></li>

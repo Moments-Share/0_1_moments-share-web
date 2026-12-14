@@ -22,7 +22,7 @@ export default function BoardPage() {
         <div className="mx-auto max-w-[1200px]">
           <p className="text-[12px] font-bold tracking-[0.18em] text-hub-cyan">BOARD</p>
           <h1 className="mt-2 font-black leading-[1.3] text-charcoal" style={{ fontSize: "clamp(28px, 4.4vw, 48px)" }}>
-            やってみたいを、やってみるへ。
+            「やってみたい」を、「やってみる」へ。
           </h1>
           <p className="mt-4 max-w-[40em] text-[15px] leading-[2] text-charcoal/80 md:text-[16px]">
             {hub.name}に来てくれた人の「やってみたい」を集めています。
