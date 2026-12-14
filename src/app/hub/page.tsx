@@ -325,7 +325,13 @@ export default function HubTop() {
         {/* ===== 9 利用の流れ ===== */}
         <section id="flow" className="scroll-mt-20 bg-white px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-[1200px]">
-            <SectionTitle num="08" en="FLOW">利用の流れ（住所利用・法人登記）</SectionTitle>
+            <SectionTitle
+              num="08"
+              en="FLOW"
+              lead="ご契約と郵便物のお受け取りは、どちらもLINEで予約してご来館いただく形です。"
+            >
+              利用の流れ（住所利用・法人登記）
+            </SectionTitle>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-4">
               {flow.map((f) => (
                 <li key={f.num} className="rounded-3xl bg-hub-bg p-6">
@@ -335,6 +341,25 @@ export default function HubTop() {
                 </li>
               ))}
             </ol>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              {hub.lineUrl ? (
+                <a
+                  href={hub.lineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-[#06C755] px-8 py-3 text-[15px] font-bold text-white shadow-sm hover:opacity-90"
+                >
+                  LINEで来館を予約する ↗<span className="sr-only">（新しいタブで開きます）</span>
+                </a>
+              ) : (
+                <p className="rounded-2xl bg-hub-bg px-5 py-3 text-[14px] font-bold text-charcoal">
+                  LINEで来館を予約する：<TbdText text={TBD("LINE公式アカウント")} />
+                </p>
+              )}
+              <a href="#apply" className="text-[14px] font-bold text-charcoal/75 underline underline-offset-4 hover:text-charcoal">
+                フォームから申し込む
+              </a>
+            </div>
           </div>
         </section>
 
@@ -417,10 +442,10 @@ export default function HubTop() {
                 </p>
               </div>
               <div className="rounded-2xl bg-white p-5">
-                <p className="text-[13px] font-bold text-charcoal/65">LINE</p>
+                <p className="text-[13px] font-bold text-charcoal/65">LINE（来館・郵便受け取りの予約）</p>
                 <p className="mt-1 text-[16px] font-bold text-charcoal">
                   {hub.lineUrl ? (
-                    <a href={hub.lineUrl} target="_blank" rel="noopener noreferrer">LINEで相談する ↗</a>
+                    <a href={hub.lineUrl} target="_blank" rel="noopener noreferrer">LINEで予約・相談する ↗</a>
                   ) : (
                     <TbdText text={TBD("LINE公式アカウント")} />
                   )}

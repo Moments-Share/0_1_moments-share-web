@@ -12,7 +12,7 @@ import { applyOptions, HUB_ORIGIN } from "@/lib/hub";
    「送信元」欄に 2.4.0 Hub を入れて送る。
 
    身分証の画像などは受け取らない。本人確認（犯罪収益移転防止法）は
-   申込後の手続きとして案内する。添付欄を足さないこと。
+   来館時に窓口で原本を確認する。画像だけの確認は法令上認められないので、添付欄を足さないこと。
    ============================================================ */
 
 const inputClass =
@@ -58,7 +58,7 @@ export function HubApplyForm() {
       <div role="status" aria-live="polite" className="rounded-3xl bg-white p-8 md:p-10">
         <p className="text-[22px] font-bold text-charcoal">送信しました。ありがとうございます。</p>
         <p className="mt-4 text-[15px] leading-[2] text-charcoal/75">
-          内容を確認のうえ、メールでご連絡します。本人確認に必要な書類と提出方法も、そのご連絡でご案内します。
+          内容を確認のうえ、メールでご連絡します。ご来館の日時と、お持ちいただく書類も、そのご連絡でご案内します。
           自動返信メールは送っていません。数日たっても届かない場合は、迷惑メールフォルダをご確認いただくか、
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a> までご連絡ください。
         </p>
@@ -141,8 +141,9 @@ export function HubApplyForm() {
       <div className="rounded-2xl bg-hub-bg p-5 text-[13px] leading-[1.9] text-charcoal/80">
         <p className="font-bold text-charcoal">本人確認について</p>
         <p className="mt-1">
-          バーチャルオフィスのご契約には、法令（犯罪収益移転防止法）に基づく本人確認が必要です。
-          必要な書類と提出方法はお申し込み後にご案内します。<strong>このフォームで身分証などをお送りいただく必要はありません。</strong>
+          住所利用・法人登記のご契約には、法令（犯罪収益移転防止法）に基づく本人確認が必要です。
+          ご契約は<strong>ご来館</strong>でお願いしており、窓口で本人確認書類の原本を確認します。
+          <strong>このフォームで身分証などをお送りいただく必要はありません。</strong>
         </p>
       </div>
 

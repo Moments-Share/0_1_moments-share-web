@@ -18,7 +18,7 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 const title = `西尾市のコワーキング・バーチャルオフィス・法人登記｜${hub.name}（NISHIO HUB）`;
-const description = `挑戦が、めぐる。愛知県西尾市本町5-2のコワーキング＆コミュニティ拠点「2.4.0 Hub」。コワーキングは社会人1日500円・学生は期間限定で無料。住所利用・法人登記・郵便物の受け取りにも対応予定。2027年4月オープン予定、先行申込受付中。運営：Moments Share合同会社。`;
+const description = `挑戦が、めぐる。愛知県西尾市本町5-2のコワーキング＆コミュニティ拠点「2.4.0 Hub」。コワーキングは社会人1日500円・学生は期間限定で無料。住所利用・法人登記・郵便物の保管にも対応予定（ご契約は来館で）。2027年4月オープン予定、先行申込受付中。運営：Moments Share合同会社。`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(HUB_ORIGIN),
@@ -73,7 +73,7 @@ const jsonLd = {
           priceCurrency: "JPY",
           itemOffered: { "@type": "Service", name: "コワーキング" },
         },
-        ...["住所利用", "法人登記", "郵便物の受け取り・転送"].map((name) => ({
+        ...["住所利用", "法人登記", "郵便物の保管・受け取り"].map((name) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name },
         })),
