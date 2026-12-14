@@ -84,11 +84,11 @@ export default function HubTop() {
               <dl className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <dt className="text-[12px] font-bold text-charcoal/60">コワーキング</dt>
-                  <dd className="mt-1 text-[16px] font-bold text-charcoal">{COWORKING_DAY_PRICE}<span className="block text-[12px] font-medium text-charcoal/70">学生は無料（期間限定）</span></dd>
+                  <dd className="mt-1 text-[16px] font-bold text-charcoal">{COWORKING_DAY_PRICE}<span className="block text-[12px] font-medium text-charcoal/70">学生は無料（期間限定）・入会金不要</span></dd>
                 </div>
                 <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <dt className="text-[12px] font-bold text-charcoal/60">住所利用・法人登記</dt>
-                  <dd className="mt-1 text-[16px] font-bold text-charcoal">{OFFICE_MONTHLY_PRICE}<span className="block text-[12px] font-medium text-charcoal/70">先行申込は入会金0円</span></dd>
+                  <dd className="mt-1 text-[16px] font-bold text-charcoal">{OFFICE_MONTHLY_PRICE}<span className="block text-[12px] font-medium text-charcoal/70">入会金5,500円（先行申込は0円）</span></dd>
                 </div>
                 <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <dt className="text-[12px] font-bold text-charcoal/60">場所</dt>
