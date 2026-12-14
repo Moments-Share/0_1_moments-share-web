@@ -1,7 +1,7 @@
 import { company } from "@/lib/company";
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { Analytics } from "@/components/ui/Analytics";
 import { Footer } from "@/components/ui/Footer";
 

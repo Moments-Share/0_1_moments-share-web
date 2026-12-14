@@ -44,6 +44,16 @@
   --color-region: #6d8b5a;       /* 地域プロデュース = 地域の色 */
   --color-border: rgba(34, 34, 34, 0.12);
 
+  /* --- 2.4.0 Hub（hub.moments-share.com）専用。会社サイトでは使わない ---
+     指示書のトンマナ：薄いシアン地＋白い角丸カード＋オレンジ #FCB65E。
+     オレンジは面（ボタン・帯・バッジ）に使い、文字には濃い hub-ink を使う。
+     #FCB65E 地に #222 の文字 11.0:1 ／ hub-ink は白地 7.0:1・シアン地 6.5:1 AA */
+  --color-hub-bg: #eaf7fa;       /* ページ地。薄いシアン */
+  --color-hub-cyan: #1f7f93;     /* 見出しの小さなラベル・罫線。白地 4.9:1 AA */
+  --color-hub-orange: #fcb65e;   /* 軸の色（地域プロデュースの色） */
+  --color-hub-orange-soft: #fff1dc;
+  --color-hub-ink: #8a4d00;      /* オレンジ系の文字 */
+
   --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
 
   --text-display: clamp(72px, 9vw, 128px);

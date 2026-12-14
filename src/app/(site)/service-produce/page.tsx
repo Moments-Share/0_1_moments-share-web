@@ -80,15 +80,57 @@ const projects: {
    会社の所在地は lib/company.ts にあり、こことは別のもの。
    フッターの「所在地」をここの住所に差し替えないこと。
 
-   TODO: 料金・利用時間・会員の種類が決まったら足す。
-   TODO: オープンが近づいたら、専用ページを作ってここから昇格させる。 */
+   コワーキングは「2.4.0 Hub」として専用サイト（hub.moments-share.com）を作った。
+   料金・利用時間などの詳細はそちら（lib/hub.ts）に書く。ここは入口として案内するだけ。 */
 const upcoming = [
   {
-    name: "コワーキングスペース",
+    name: "2.4.0 Hub（コワーキングスペース）",
     cat: "場づくり",
     place: "愛知県西尾市本町5-2 3階",
     when: "2027年4月（予定）",
-    desc: "働く人が集まれる場所を、西尾につくります。料金・利用時間などの詳細は、決まり次第このページでお知らせします。",
+    desc: "働く人・始める人が集まれる場所を、西尾につくります。バーチャルオフィス（住所利用・法人登記・郵便物の受け取り）も同じ場所で扱い、いま先行申込を受け付けています。料金・利用時間などは 2.4.0 Hub のサイトでご案内します。",
+    href: "https://hub.moments-share.com/",
+    hrefLabel: "2.4.0 Hub のサイトを見る",
+  },
+];
+
+
+/* 地域プロデュースから生まれた取り組みへの入口。
+   2.4.0 Hub は別サイト（hub.moments-share.com）なので外部リンクとして開く */
+const entrances: {
+  name: string;
+  cat: string;
+  desc: string;
+  image?: SiteImageKey;
+  href: string;
+  label: string;
+  external?: boolean;
+}[] = [
+  {
+    name: "西尾 働き方図鑑",
+    cat: "キャリア教育",
+    desc: "小学生から大学生までが地域企業を取材・体験して発信する、キャリア教育プロジェクト。",
+    image: "regionProject",
+    href: "/nishio-hatarakikata-zukan",
+    label: "西尾 働き方図鑑を見る",
+  },
+  {
+    name: "西尾 筋肉祭り",
+    cat: "イベント",
+    desc: "「筋肉のパワーで西尾を盛り上げよう」を合言葉にした地域活性化イベント。",
+    image: "regionEvent",
+    href: kinnikuMatsuri.media[0].url,
+    label: "Instagramを見る",
+    external: true,
+  },
+  {
+    name: "2.4.0 Hub",
+    cat: "バーチャルオフィス・コワーキング",
+    desc: "西尾市本町の住所で法人登記ができるバーチャルオフィスと、2027年4月オープン予定のコワーキングスペース。先行申込受付中。",
+    image: "hubExterior",
+    href: "https://hub.moments-share.com/",
+    label: "2.4.0 Hub のサイトを見る",
+    external: true,
   },
 ];
 
@@ -184,7 +226,7 @@ const faqs: Faq[] = [
   },
   {
     q: "コワーキングスペースはいつ開設しますか？",
-    a: "2027年4月の開設を予定しています。場所は愛知県西尾市本町5-2 3階です。料金・利用時間などの詳細は、決まり次第お知らせします。",
+    a: "「2.4.0 Hub」として、2027年4月の開設を予定しています。場所は愛知県西尾市本町5-2 3階です。バーチャルオフィス（住所利用・法人登記）も同じ場所で扱い、現在は先行申込を受け付けています。詳しくは 2.4.0 Hub のサイト（hub.moments-share.com）をご覧ください。",
   },
 ];
 
@@ -233,6 +275,43 @@ export default function ServiceProduce() {
                 取り組みを見る →
               </Link>
             </div>
+          </div>
+        </section>
+
+        {/* ===== 入口 — 地域プロデュースから生まれた取り組みへ ===== */}
+        <section aria-labelledby="entrances-heading" className="py-14 md:py-20 px-6 md:px-10 bg-ivory">
+          <div className="mx-auto max-w-[1400px]">
+            <h2
+              id="entrances-heading"
+              className="text-charcoal font-semibold leading-[1.3] tracking-[-0.02em]"
+              style={{ fontSize: "clamp(22px, 2.6vw, 34px)" }}
+            >
+              地域プロデュースから生まれた取り組み
+            </h2>
+            <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {entrances.map((e) => (
+                <li key={e.name} className="flex flex-col border border-charcoal/12 bg-white">
+                  {e.image && <SitePhoto name={e.image} ratio="16/9" sizes="(max-width: 768px) 100vw, 33vw" />}
+                  <div className="flex flex-1 flex-col p-6 md:p-7">
+                    <span className="text-[12px] font-bold tracking-[0.12em] text-sage-ink">{e.cat}</span>
+                    <h3 className="mt-2 text-charcoal font-semibold leading-[1.35] tracking-[-0.01em] text-[21px]">{e.name}</h3>
+                    <p className="mt-3 flex-1 text-[14px] leading-[1.95] text-charcoal/80">{e.desc}</p>
+                    <div className="mt-5">
+                      {e.external ? (
+                        <ExternalLink href={e.href}>{e.label}</ExternalLink>
+                      ) : (
+                        <Link
+                          href={e.href}
+                          className="inline-block border-b border-navy-ink/40 pb-0.5 text-[14px] font-bold text-navy-ink transition-colors hover:border-deep-green hover:text-deep-green"
+                        >
+                          {e.label} →
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -380,8 +459,8 @@ export default function ServiceProduce() {
         </section>
 
         {/* ===== 準備中 — 名前だけ先に置く。中身が空のページは作らない。
-             コワーキングスペースの専用ページはまだ無いので、
-             循環の図の「つながる」からはここへ飛んでくる ===== */}
+             コワーキングは 2.4.0 Hub（hub.moments-share.com）として専用サイトができた。
+             循環の図の「つながる」からはここへ飛んでくるので、アンカー #coworking は残す ===== */}
         <section id="coworking" className="scroll-mt-20 py-14 md:py-20 px-6 md:px-10 bg-ivory">
           <div className="mx-auto max-w-[1400px]">
             <div className="text-charcoal/45 text-[12px] font-bold tracking-[0.16em]">
@@ -412,6 +491,11 @@ export default function ServiceProduce() {
                   <p className="mt-4 max-w-[36em] text-[15px] md:text-[16px] leading-[2] text-charcoal/75">
                     {u.desc}
                   </p>
+                  <div className="mt-5">
+                    <ExternalLink href={u.href} variant="outline">
+                      {u.hrefLabel}
+                    </ExternalLink>
+                  </div>
                 </li>
               ))}
             </ul>
