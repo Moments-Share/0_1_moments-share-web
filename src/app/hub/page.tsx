@@ -7,8 +7,10 @@ import { SitePhoto } from "@/components/ui/SitePhoto";
 import { faqJsonLd } from "@/components/ui/FaqSection";
 import {
   activities,
-  compareRows,
   COWORKING_DAY_PRICE,
+  earlyBird,
+  mailRules,
+  OFFICE_MONTHLY_PRICE,
   cycle,
   features,
   flow,
@@ -86,7 +88,7 @@ export default function HubTop() {
                 </div>
                 <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <dt className="text-[12px] font-bold text-charcoal/60">住所利用・法人登記</dt>
-                  <dd className="mt-1 text-[14px] font-bold text-charcoal"><TbdText text={TBD("料金")} /></dd>
+                  <dd className="mt-1 text-[16px] font-bold text-charcoal">{OFFICE_MONTHLY_PRICE}<span className="block text-[12px] font-medium text-charcoal/70">先行申込は入会金0円</span></dd>
                 </div>
                 <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <dt className="text-[12px] font-bold text-charcoal/60">場所</dt>
@@ -212,57 +214,69 @@ export default function HubTop() {
         <section id="plans" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-20">
           <div className="mx-auto max-w-[1200px]">
             <SectionTitle num="05" en="PRICE">料金</SectionTitle>
-            <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            {/* 先行申込の特典 */}
+            <div className="mt-8 flex flex-col gap-3 rounded-3xl bg-hub-orange p-6 md:flex-row md:items-center md:justify-between md:p-8">
+              <div>
+                <p className="text-[13px] font-bold text-charcoal/75">{earlyBird.deadline}までの先行申込特典（住所利用・法人登記）</p>
+                <p className="mt-1 text-[20px] font-black text-charcoal md:text-[24px]">{earlyBird.perks.join("　＋　")}</p>
+              </div>
+              <a href="#apply" className="self-start rounded-full bg-white px-7 py-3 text-[15px] font-bold text-charcoal shadow-sm hover:bg-hub-orange-soft md:self-auto">
+                先行申込をする →
+              </a>
+            </div>
+
+            <ul className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
               {plans.map((p) => (
-                <li key={p.id} className={`flex flex-col ${card}`}>
-                  <h3 className="text-[18px] font-bold text-charcoal">{p.name}</h3>
-                  <p className="mt-3 flex-1 text-[14px] leading-[1.9] text-charcoal/75">{p.summary}</p>
-                  <ul className="mt-4 space-y-1 text-[15px] font-bold text-charcoal">
+                <li key={p.id} className={`flex flex-col ${card} md:p-8`}>
+                  <h3 className="text-[22px] font-bold text-charcoal">{p.name}</h3>
+                  <p className="mt-3 text-[15px] leading-[1.9] text-charcoal/75">{p.summary}</p>
+                  <ul className="mt-5 space-y-1 text-[20px] font-black text-charcoal">
                     {p.price.map((line) => (
                       <li key={line}><TbdText text={line} /></li>
                     ))}
                   </ul>
+                  {p.includes && (
+                    <ul className="mt-5 space-y-2 border-t border-charcoal/10 pt-5 text-[14px] text-charcoal/85">
+                      {p.includes.map((inc) => (
+                        <li key={inc} className="flex items-start gap-2">
+                          <span aria-hidden className="font-bold text-hub-ink">✓</span>
+                          {inc}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {p.note && (
-                    <p className="mt-3 text-[12px] leading-[1.8] text-charcoal/65"><TbdText text={p.note} /></p>
+                    <p className="mt-4 text-[12px] leading-[1.8] text-charcoal/65"><TbdText text={p.note} /></p>
                   )}
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8 overflow-x-auto rounded-3xl bg-white p-2 shadow-sm md:p-4">
-              <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
-                <caption className="sr-only">プランの比較</caption>
-                <thead>
-                  <tr>
-                    <th scope="col" className="w-[20%] p-3 text-[12px] font-bold text-charcoal/60">項目</th>
-                    {plans.map((p) => (
-                      <th key={p.id} scope="col" className="p-3 font-bold text-charcoal">
-                        <span className="inline-block rounded-full bg-hub-orange-soft px-3 py-1">{p.name}</span>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {compareRows.map((row) => (
-                    <tr key={row.label} className="border-t border-charcoal/10">
-                      <th scope="row" className="p-3 font-bold text-charcoal/80">{row.label}</th>
-                      {plans.map((p) => (
-                        <td key={p.id} className="p-3 text-charcoal/85">
-                          {row.values[p.id] === "○" ? (
-                            <span className="font-bold text-hub-ink" aria-label="あり">○</span>
-                          ) : (
-                            <TbdText text={row.values[p.id]} />
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            {/* 郵便物の決まり */}
+            <div className={`mt-6 ${card} md:p-8`}>
+              <h3 className="text-[18px] font-bold text-charcoal">郵便物の受け取り・保管について</h3>
+              <ul className="mt-4 space-y-2 text-[14px] leading-[1.9] text-charcoal/85">
+                <li>・{mailRules.pickup}</li>
+                <li>・{mailRules.storage}</li>
+              </ul>
+              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="rounded-2xl bg-hub-bg p-5">
+                  <p className="text-[13px] font-bold text-charcoal">お預かりするもの</p>
+                  <ul className="mt-2 space-y-1 text-[13px] leading-[1.8] text-charcoal/80">
+                    {mailRules.accepted.map((m) => <li key={m}>・{m}</li>)}
+                  </ul>
+                </div>
+                <div className="rounded-2xl bg-hub-bg p-5">
+                  <p className="text-[13px] font-bold text-charcoal">お受け取りできないもの</p>
+                  <ul className="mt-2 space-y-1 text-[13px] leading-[1.8] text-charcoal/80">
+                    {mailRules.refused.map((m) => <li key={m}>・{m}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <p className="mt-4 text-[12px] leading-[1.8] text-charcoal/65">※{mailRules.caution}</p>
             </div>
-            <p className="mt-3 text-[12px] text-charcoal/60">
-              表示の料金は <TbdText text={TBD("税込／税別")} />。住所利用・法人登記・郵便の料金は、決まり次第このページでお知らせします。
-            </p>
+            <p className="mt-3 text-[12px] text-charcoal/60">料金はすべて税込です。</p>
           </div>
         </section>
 
