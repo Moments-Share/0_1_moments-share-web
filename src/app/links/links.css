@@ -1,4 +1,4 @@
-/* リンク集の背景：ロゴの泡（風船）がふわふわ浮かぶ */
+/* リンク集の背景：ロゴの泡を、控えめにゆっくり浮かべる（BtoB向けに主張しすぎない） */
 .links-bubbles {
   position: fixed;
   inset: 0;
@@ -8,29 +8,14 @@
 }
 .links-bubble {
   position: absolute;
-  bottom: -160px;
+  bottom: -200px;
   border-radius: 9999px;
-  opacity: 0.55;
+  opacity: 0.14;
   animation: links-rise var(--d) linear var(--delay) infinite;
 }
-.links-bubble::after {
-  /* 風船のつや */
-  content: "";
-  position: absolute;
-  top: 18%;
-  left: 22%;
-  width: 28%;
-  height: 22%;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.55);
-  transform: rotate(-30deg);
-}
 @keyframes links-rise {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(14px, -30vh); }
-  50% { transform: translate(-12px, -60vh); }
-  75% { transform: translate(10px, -90vh); }
-  100% { transform: translate(0, -125vh); }
+  from { transform: translateY(0); }
+  to { transform: translateY(-130vh); }
 }
 @media (prefers-reduced-motion: reduce) {
   .links-bubble {

@@ -82,27 +82,15 @@ const groups: Group[] = [
   },
 ];
 
-/* 背景の泡。色はロゴの泡（シアン・オレンジ・青・ピンク・紫）から。
+/* 背景の泡。色はロゴの泡から。BtoB向けに数を絞り、薄く・大きく・ゆっくり。
    left / size / 上がる速さ / 開始のずれ / 動きを止めたときの位置 */
 const bubbles: [string, number, string, number, number, string][] = [
-  ["4%", 46, "#2ECCDD", 19, -2, "12%"],
-  ["14%", 22, "#FCB75E", 15, -9, "40%"],
-  ["22%", 70, "#4C81F5", 26, -14, "70%"],
-  ["33%", 30, "#FF7681", 17, -4, "22%"],
-  ["41%", 18, "#8A5CF0", 13, -11, "55%"],
-  ["50%", 54, "#FCB75E", 23, -18, "85%"],
-  ["58%", 26, "#2ECCDD", 16, -7, "33%"],
-  ["66%", 84, "#FF7681", 29, -21, "62%"],
-  ["74%", 34, "#4C81F5", 18, -3, "8%"],
-  ["82%", 20, "#8A5CF0", 14, -12, "47%"],
-  ["89%", 60, "#2ECCDD", 24, -16, "78%"],
-  ["95%", 28, "#FCB75E", 17, -6, "26%"],
-  ["9%", 36, "#8A5CF0", 21, -13, "90%"],
-  ["28%", 24, "#2ECCDD", 15, -20, "5%"],
-  ["46%", 40, "#FF7681", 20, -1, "50%"],
-  ["63%", 16, "#FCB75E", 12, -8, "15%"],
-  ["78%", 48, "#8A5CF0", 22, -19, "95%"],
-  ["86%", 24, "#FF7681", 16, -10, "68%"],
+  ["-4%", 140, "#2ECCDD", 60, -10, "6%"],
+  ["86%", 110, "#4C81F5", 70, -40, "30%"],
+  ["8%", 60, "#FCB75E", 55, -25, "58%"],
+  ["78%", 70, "#FF7681", 65, -5, "80%"],
+  ["40%", 40, "#8A5CF0", 50, -33, "45%"],
+  ["92%", 46, "#2ECCDD", 58, -50, "92%"],
 ];
 
 function Bubbles() {
@@ -117,7 +105,7 @@ function Bubbles() {
               left,
               width: size,
               height: size,
-              background: `radial-gradient(circle at 35% 30%, ${color}cc, ${color})`,
+              background: color,
               "--d": `${d}s`,
               "--delay": `${delay}s`,
               "--still": still,
@@ -135,7 +123,7 @@ function LinkCard({ item, color }: { item: Item; color: string }) {
       href={item.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-2.5 flex min-h-16 items-center gap-3.5 rounded-2xl border border-[#d5e7ee] bg-white/85 backdrop-blur-sm px-3.5 py-3 transition hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
+      className="mt-2.5 flex min-h-16 items-center gap-3.5 rounded-2xl border border-[#d5e7ee] bg-white px-3.5 py-3 transition hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
       style={{ outlineColor: color }}
     >
       <span
