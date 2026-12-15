@@ -3,6 +3,8 @@
 // site-images.ts が、ここに載っていないパスを自動でプレースホルダー表示へ切り替える。
 
 export const availablePhotos: readonly string[] = [
+  "/logo/240hub-logo.webp",
+  "/logo/240hub-mark.webp",
   "/logo/logo-1.png",
   "/logo/logo-3-trim.png",
   "/logo/logo-3.png",
@@ -30,6 +32,7 @@ export const availablePhotos: readonly string[] = [
   "/photos/40_seminar_saiyo_ax.jpg",
   "/photos/41_workshop_ai_agent.jpg",
   "/photos/42_seminar_nishio_cci_ai.jpg",
+  "/photos/53_hub_concept.jpg",
   "/photos/hero-nishio.jpg",
   "/photos/hero.png",
   "/photos/service-bpo.png",

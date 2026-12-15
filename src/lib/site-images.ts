@@ -186,7 +186,21 @@ const decor = {
   nightNishio: img("/photos/30_night_nishio.jpg", "夜の西尾の風景", "背景・装飾：西尾の夜景。必要に応じて使用。", "16/9", "dark"),
 };
 
-export const siteImages = { ...top, ...dx, ...bpo, ...region, ...people, ...decor };
+/* ---------------------------------------------------------------
+   2.4.0 Hub（hub.moments-share.com）。写真はまだ無いので仮置きの枠が出る。
+   ファイルを public/photos に置いてビルドし直せば、自動で写真に変わる
+   --------------------------------------------------------------- */
+const hub = {
+  hubExterior: img("/photos/50_hub_exterior.jpg", "2.4.0 Hub が入る建物の外観（西尾市本町5-2）", "建物の外観。入口と看板が分かるもの。横位置。", "4/3"),
+  /* コンセプト資料のイメージ画像（実際の場所の写真ではない）。表示する所に「イメージ」と添える */
+  hubConcept: img("/photos/53_hub_concept.jpg", "西尾の海と街を見下ろす高台に並んで座る若者たちの後ろ姿（イメージ）", "コンセプトのイメージ。横長。", "985/292"),
+  hubSpaceCoworking: img("/photos/54_hub_coworking.jpg", "2.4.0 Hub のコワーキングエリア", "コワーキングエリア。席の並びと明るさが分かる引き。横位置。", "4/3"),
+  hubSpaceEvent: img("/photos/55_hub_event.jpg", "2.4.0 Hub のイベントスペース", "イベントスペース。人が集まっている様子。横位置。", "4/3"),
+  hubSpaceMeeting: img("/photos/56_hub_meeting.jpg", "2.4.0 Hub のミーティング・オンラインブース", "ミーティング／オンラインブース。横位置。", "4/3"),
+  hubSpaceWall: img("/photos/57_hub_wall.jpg", "2.4.0 Hub のチャレンジウォール", "チャレンジウォール（やってみたいを貼る壁）。横位置。", "4/3"),
+};
+
+export const siteImages = { ...top, ...dx, ...bpo, ...region, ...people, ...decor, ...hub };
 
 export type SiteImageKey = keyof typeof siteImages;
 
