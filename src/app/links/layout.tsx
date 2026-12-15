@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import "../globals.css";
+import "./links.css";
 import { Analytics } from "@/components/ui/Analytics";
 
 /* ============================================================
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
 export default function LinksLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ja">
-      <body className={`${notoSansJP.className} min-h-full antialiased bg-hub-bg text-[#1A274B]`}>
+      <body className={`${notoSansJP.className} min-h-full antialiased bg-[#f5f7fa] text-[#1A274B]`}>
         {children}
         <Analytics />
       </body>
