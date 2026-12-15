@@ -1,0 +1,134 @@
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import { company } from "@/lib/company";
+
+/* ============================================================
+   リンク集の中身。項目を足す・並べ替えるときは groups を直すだけでよい。
+   icon は public/ 配下の画像、無ければ mark（1〜3文字）を色付きの四角で出す。
+   ============================================================ */
+
+type Item = {
+  title: string;
+  sub: string;
+  href: string;
+  icon?: string;
+  mark?: string;
+};
+
+type Group = {
+  heading: string;
+  note: string;
+  color: string;
+  items: Item[];
+};
+
+const groups: Group[] = [
+  {
+    heading: "業務効率化（DX・AX）支援事業",
+    note: "RPA×AIで時間ロスを削減。業務の自動化・効率化（n8n／Zapier／Yoom／Make／GAS）",
+    color: "#3470F5",
+    items: [
+      { title: "Core Shift", sub: "人の時間を、本業へ。", href: "/service-dx/", icon: "/links/coreshift-mark.png" },
+      {
+        title: "人がやらなくてもいい仕事研究所",
+        sub: "YouTubeチャンネル",
+        href: "https://www.youtube.com/@momentsshare",
+        icon: "/links/lab-mark.png",
+      },
+    ],
+  },
+  {
+    heading: "地域プロデュース事業",
+    note: "個人の挑戦×地域課題の解決をつなぎ、地域発展に貢献します。",
+    color: "#F29A2E",
+    items: [
+      {
+        title: "2.4.0共創Hub",
+        sub: "共創が生まれるコワーキングスペース（2027年4月オープン予定）",
+        href: "https://hub.moments-share.com/",
+        icon: "/logo/240hub-mark.webp",
+      },
+      { title: "西尾筋肉祭り", sub: "筋肉パワーで西尾を盛り上げよう", href: "https://www.instagram.com/nishiokinnikumaturi/", mark: "筋" },
+      { title: "西尾キャリアLab", sub: "じもと就活コミュニティ", href: "https://www.instagram.com/nishio_career_lab/", mark: "Lab" },
+      {
+        title: "西尾働き方図鑑（準備中）",
+        sub: "「西尾で働く」を考える。企業と人を取材するメディア",
+        href: "https://www.instagram.com/nishiodehatarako/",
+        mark: "図",
+      },
+      { title: "Nishio Matcha Japan", sub: "西尾の抹茶ブランドを海外へ", href: "https://www.instagram.com/nishio_japan_matcha/", mark: "茶" },
+    ],
+  },
+];
+
+const isExternal = (href: string) => href.startsWith("http");
+
+function LinkCard({ item, color }: { item: Item; color: string }) {
+  const ext = isExternal(item.href);
+  return (
+    <a
+      href={item.href}
+      {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="mt-2.5 flex min-h-16 items-center gap-3.5 rounded-2xl border border-[#d5e7ee] bg-white px-3.5 py-3 transition hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
+      style={{ outlineColor: color }}
+    >
+      <span
+        className="grid size-11 flex-none place-items-center overflow-hidden rounded-[10px] text-[15px] font-bold text-white"
+        style={{ background: item.icon ? "#fff" : color }}
+        aria-hidden="true"
+      >
+        {item.icon ? <img src={item.icon} alt="" width={44} height={44} className="size-11 object-contain" /> : item.mark}
+      </span>
+      <span className="min-w-0">
+        <span className="block text-base font-bold leading-snug">{item.title}</span>
+        <span className="block text-[13px] leading-normal text-[#55607a]">{item.sub}</span>
+      </span>
+      <span className="ml-auto flex-none text-[#55607a]" aria-hidden="true">
+        ›
+      </span>
+    </a>
+  );
+}
+
+export default function LinksPage() {
+  return (
+    <main className="mx-auto max-w-[520px] px-[18px] pt-10 pb-12">
+      <header className="text-center">
+        <img src="/logo/logo-3-trim.png" alt="Moments Share" width={84} height={84} className="mx-auto h-auto w-[84px]" />
+        <h1 className="mt-3 mb-1 text-2xl font-bold leading-snug">{company.name}</h1>
+        <p className="mb-2 font-bold">地域愛を地域発展の力に。</p>
+        <p className="text-sm text-[#55607a]">
+          人口減少社会の地域に、DXで余白を創り、地域プロデュースとBPOで挑戦のきっかけを創る。
+        </p>
+      </header>
+
+      {groups.map((g) => (
+        <section key={g.heading} className="mt-7">
+          <h2 className="mb-1 flex items-center gap-2 text-[15px] font-bold">
+            <span className="size-2.5 rounded-full" style={{ background: g.color }} aria-hidden="true" />
+            {g.heading}
+          </h2>
+          <p className="mb-2.5 text-[13px] text-[#55607a]">{g.note}</p>
+          {g.items.map((item) => (
+            <LinkCard key={item.title} item={item} color={g.color} />
+          ))}
+        </section>
+      ))}
+
+      <Link
+        href="/"
+        className="mt-7 block rounded-2xl bg-[#1A274B] px-4 py-4 text-center text-white focus-visible:outline-3 focus-visible:outline-offset-2"
+      >
+        <span className="block font-bold">会社ホームページ</span>
+        <span className="block text-[13px] text-[#cfd8ea]">moments-share.com</span>
+      </Link>
+      <Link
+        href="/contact/"
+        className="mt-4 block rounded-full bg-[#3470F5] px-4 py-3.5 text-center font-bold text-white focus-visible:outline-3 focus-visible:outline-offset-2"
+      >
+        お問い合わせ・ご相談
+      </Link>
+      <p className="mt-7 text-center text-xs text-[#55607a]">© {company.name}（愛知県西尾市）</p>
+    </main>
+  );
+}
