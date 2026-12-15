@@ -3,6 +3,7 @@ import Link from "next/link";
 import { company } from "@/lib/company";
 
 /* ============================================================
+   リンクはすべて新しいタブで開く（リンク集のページを残しておくため）。
    リンク集の中身。項目を足す・並べ替えるときは groups を直すだけでよい。
    icon は public/ 配下の画像、無ければ mark（1〜3文字）を色付きの四角で出す。
    ============================================================ */
@@ -61,14 +62,12 @@ const groups: Group[] = [
   },
 ];
 
-const isExternal = (href: string) => href.startsWith("http");
-
 function LinkCard({ item, color }: { item: Item; color: string }) {
-  const ext = isExternal(item.href);
   return (
     <a
       href={item.href}
-      {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      target="_blank"
+      rel="noopener noreferrer"
       className="mt-2.5 flex min-h-16 items-center gap-3.5 rounded-2xl border border-[#d5e7ee] bg-white px-3.5 py-3 transition hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 motion-reduce:transition-none"
       style={{ outlineColor: color }}
     >
@@ -98,7 +97,9 @@ export default function LinksPage() {
         <h1 className="mt-3 mb-1 text-2xl font-bold leading-snug">{company.name}</h1>
         <p className="mb-2 font-bold">地域愛を地域発展の力に。</p>
         <p className="text-sm text-[#55607a]">
-          人口減少社会の地域に、DXで余白を創り、地域プロデュースとBPOで挑戦のきっかけを創る。
+          人口減少社会の地域に、DXで余白を創り、
+          <br />
+          地域プロデュースとBPOで挑戦のきっかけを創る。
         </p>
       </header>
 
@@ -117,6 +118,8 @@ export default function LinksPage() {
 
       <Link
         href="/"
+        target="_blank"
+        rel="noopener noreferrer"
         className="mt-7 block rounded-2xl bg-[#1A274B] px-4 py-4 text-center text-white focus-visible:outline-3 focus-visible:outline-offset-2"
       >
         <span className="block font-bold">会社ホームページ</span>
@@ -124,6 +127,8 @@ export default function LinksPage() {
       </Link>
       <Link
         href="/contact/"
+        target="_blank"
+        rel="noopener noreferrer"
         className="mt-4 block rounded-full bg-[#3470F5] px-4 py-3.5 text-center font-bold text-white focus-visible:outline-3 focus-visible:outline-offset-2"
       >
         お問い合わせ・ご相談
